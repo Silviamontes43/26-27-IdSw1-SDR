@@ -21,95 +21,94 @@ enum EstadoSolicitud {
   RECHAZADA
 }
 
-abstract class Usuario {
-  # dni : String
-  # nombre : String
-  # apellidos : String
-  # correoInstitucional : String
+class Usuario {
+  dni
+  nombre 
+  apellidos
+  correoInstitucional 
 }
 
 class Secretario {
-  + crearActividad(actividad : Actividad) : void
-  + eliminarActividad(actividad : Actividad) : void
-  + asignarOrganizador(actividad : Actividad, organizador : Organizador) : void
-  + cerrarActividad(actividad : Actividad) : void
-  + modificarActividadCerrada(actividad : Actividad) : void
-  + resolverSolicitud(solicitud : Solicitud, aceptada : boolean) : void
-}
+  crearActividad()
+  eliminarActividad()
+  asignarOrganizador()
+  cerrarActividad()
+  modificarActividadCerrada()
+  resolverSolicitud()
 
 class Organizador {
-  + anadirMiembro(actividad : Actividad, alumno : Alumno, rol : RolParticipacion) : Participacion
-  + editarMiembro(participacion : Participacion) : void
-  + eliminarMiembro(actividad : Actividad, participacion : Participacion) : void
-  + asignarRol(participacion : Participacion, rol : RolParticipacion) : void
-  + validarRequisitos(participacion : Participacion, apto : boolean) : void
-  + exportarExcelMiembros(actividad : Actividad) : File
-  + consultarActividadesOtrosCursos(cursoAcademico : String) : List<Actividad>
+  anadirMiembro()
+  editarMiembro()
+  eliminarMiembro()
+  asignarRol()
+  validarRequisitos()
+  exportarExcelMiembros()
+  consultarActividadesOtrosCursos()
 }
 
 class Alumno {
-  - numeroCarnet : String
-  + consultarHistorial() : HistorialExtracurricular
-  + crearSolicitud(tipo : TipoSolicitud) : Solicitud
+  numeroCarnet 
+  consultarHistorial()
+  crearSolicitud()
 }
 
 class HistorialExtracurricular {
-  - /creditosAcumulados : double
-  - /creditosPorCategoria : Map<Categoria, double>
-  - /creditosValidablesPorCategoria : Map<Categoria, double>
-  - /creditosCanjeados : double
-  - /creditosDisponibles : double
-  + calcularCreditosPorCategoria(categoria : Categoria) : double
-  + calcularCreditosValidablesPorCategoria(categoria : Categoria) : double
-  + calcularCreditosValidables() : double
-  + tieneCreditos() : boolean
-  + puedeConvalidarOptativa() : boolean
-  + filtrarPorCurso(cursoAcademico : String) : List<Participacion>
-  + filtrarPorCategoria(categoria : Categoria) : List<Participacion>
-  + descontarCreditos(creditos : double) : void
+  creditosAcumulados
+  creditosPorCategoria
+  creditosValidablesPorCategoria
+  creditosCanjeados
+  creditosDisponibles
+  calcularCreditosPorCategoria()
+  calcularCreditosValidablesPorCategoria()
+  calcularCreditosValidables()
+  tieneCreditos()
+  puedeConvalidarOptativa()
+  filtrarPorCurso()
+  filtrarPorCategoria()
+  descontarCreditos()
 }
 
 class Categoria {
-  - nombre : String
-  - maxCreditosValidables : double
-  + aplicarTope(creditos : double) : double
-  + cumpleTopeCategoria(creditos : double) : boolean
+  nombre
+  maxCreditosValidables
+  aplicarTope()
+  cumpleTopeCategoria()
 }
 
 class Actividad {
-  - nombre : String
-  - descripcion : String
-  - departamento : String
-  - cursoAcademico : String
-  - cerrada : boolean
-  + cerrar() : void
-  + esEditablePor(usuario : Usuario) : boolean
+  nombre 
+  descripcion 
+  departamento 
+  cursoAcademico
+  cerrada 
+  cerrar() 
+  esEditablePor()
 }
 
 class RolParticipacion {
-  - nombre : String
-  - creditos : double
-  - descripcionRequisitos : String
+  nombre 
+  creditos
+  descripcionRequisitos
 }
 
 class Participacion {
-  - creditosAsignados : double
-  - estado : EstadoParticipacion
-  - codigoDiploma : String
-  + establecerRol(rol : RolParticipacion) : void
-  + validarCumplimiento(apto : boolean) : void
-  + emitirDiploma() : String
+  creditosAsignados
+  estado 
+  codigoDiploma 
+  establecerRol()
+  validarCumplimiento()
+  emitirDiploma()
 }
 
 class Solicitud {
-  - fecha : Date
-  - tipo : TipoSolicitud
-  - creditosSolicitados : double
-  - estado : EstadoSolicitud
-  - observaciones : String
-  + validarRequisitos(historial : HistorialExtracurricular) : boolean
-  + aceptar() : void
-  + rechazar(motivo : String) : void
+  fecha
+  tipo
+  creditosSolicitados
+  estado
+  observaciones
+  validarRequisitos()
+  aceptar()
+  rechazar()
 }
 
 ' Herencia
