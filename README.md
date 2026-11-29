@@ -16,12 +16,12 @@
 ### 2. Modelo del Dominio
 | Artefacto UML | Enlace al repositorio |
 | :--- | :--- |
-| **Diagrama de Clases** | [Ver `diagramaClases`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaClases) |
-| **Diagrama de Objetos** | [Ver `diagramaObjetos`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaObjetos) |
-| **Diagrama de Actividades** | [Ver `diagramaActividades`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaActividades) |
-| **Diagrama de Estados** | [Ver `diagramaEstados`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaEstados) |
-| **Diagrama de Secuencia** | [Ver `diagramaSecuencia`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaSecuencia) |
-| **Diagrama de Colaboración** | [Ver `diagramaColaboracion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaColaboracion) |
+| **Diagrama de Clases** | [`diagramaClases`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaClases) |
+| **Diagrama de Objetos** | [`diagramaObjetos`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaObjetos) |
+| **Diagrama de Actividades** | [`diagramaActividades`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaActividades) |
+| **Diagrama de Estados** | [`diagramaEstados`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaEstados) |
+| **Diagrama de Secuencia** | [`diagramaSecuencia`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaSecuencia) |
+| **Diagrama de Colaboración** | [`diagramaColaboracion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/diagramas/diagramaColaboracion) |
 
 ### 3. Casos de Uso
 * **Actividades de modelado**
