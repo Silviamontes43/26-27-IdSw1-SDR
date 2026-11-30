@@ -1,0 +1,32 @@
+@startuml
+title Diagrama de Estados - Solicitud de Acreditación de Historial
+
+top to bottom direction
+hide empty description
+
+skinparam shadowing false
+skinparam roundcorner 12
+
+[*] --> NoCreada
+
+state "Solicitud no creada" as NoCreada
+state "Solicitud iniciada" as Iniciada
+state "Solicitud denegada " as SinCreditos
+state "Pendiente de acreditar historial" as Pendiente
+state "Historial en revisión" as Revision
+state "Acreditación aceptada" as Aceptada
+state "Acreditación rechazada" as Rechazada
+state "Certificado de historial emitido" as Emitido
+
+NoCreada --> Iniciada : Alumno realiza solicitud
+Iniciada --> SinCreditos : [0 ECTS]
+SinCreditos --> [*] : No se puede realizar la solicitud
+
+Iniciada --> Pendiente : [ > 0 ECTS]
+Pendiente --> Revision : Secretario revisa la solicitud
+Revision --> Aceptada : Es válida 
+Revision --> Rechazada : No es válida 
+Aceptada --> Emitido : Emite acreditación oficial
+Emitido --> [*] : Historial acreditado 
+Rechazada --> [*] : Solicitud rechazada
+@enduml

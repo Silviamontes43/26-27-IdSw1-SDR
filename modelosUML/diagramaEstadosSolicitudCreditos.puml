@@ -1,0 +1,35 @@
+@startuml
+title Diagrama de Estados - Solicitud de Convalidación de Créditos
+
+top to bottom direction
+hide empty description
+
+skinparam shadowing false
+skinparam roundcorner 12
+
+[*] --> NoCreada
+
+state "Solicitud no creada" as NoCreada
+state "Solicitud iniciada" as Iniciada
+state "Solicitud denegada" as SinCreditos
+state "Pendiente de convalidar créditos" as Pendiente
+state "Convalidación en revisión" as Revision
+state "Convalidación aceptada" as Aceptada
+state "Convalidación rechazada" as Rechazada
+state "Créditos descontados del saldo" as Descontado
+
+NoCreada --> Iniciada : Alumno realiza solicitud
+
+Iniciada --> SinCreditos : [< 6 ECTS ]
+SinCreditos --> [*] : No se puede realizar la solicitud
+
+Iniciada --> Pendiente : [>= 6 ECTS]
+Pendiente --> Revision : Secretario revisa la solicitud
+Revision --> Aceptada : Es válida 
+Revision --> Rechazada : No es válida 
+
+Aceptada --> Descontado : Canjea 6 ECTS disponibles
+Descontado --> [*] : Créditos convalidados
+Rechazada --> [*] : Solicitud rechazada (conserva créditos)
+
+@enduml

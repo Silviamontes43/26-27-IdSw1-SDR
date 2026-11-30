@@ -1,0 +1,77 @@
+@startuml
+title Diagrama de colaboración - Actividades Extracurriculares UNEATLÁNTICO (v5.10)
+
+skinparam shadowing false
+skinparam defaultFontSize 16
+skinparam objectBackgroundColor #EDF4FA
+skinparam objectBorderColor #34465B
+skinparam ArrowColor #34465B
+skinparam nodesep 90
+skinparam ranksep 110
+skinparam linetype polyline
+
+top to bottom direction
+
+package "Gestión de actividades y participaciones" {
+
+  object "secretario : Secretario" as S
+  object "organizador : Organizador" as O
+  object "actividad : Actividad" as V
+  object "participacion : Participacion" as P
+  object "rol : RolParticipacion" as R
+
+  ' Operaciones del secretario
+  S --> S : 1: crearActividad()\n2: asignarOrganizador()\n6: cerrarActividad()
+
+  ' Operaciones del organizador
+  O --> O : 3: anadirMiembro()\n4: asignarRol()\n5: validarRequisitos()
+
+  ' Comprobación de permisos
+  O --> V : 3.1: esEditablePor()\n4.1: esEditablePor()\n5.1: esEditablePor()
+
+  ' Gestión de la participación
+  O --> P : 3.2 [editable]: «create»\n3.3 [editable]: establecerRol()\n4.2 [editable]: establecerRol()\n5.2 [editable]: validarCumplimiento()\n5.3 [editable y APTO]: emitirDiploma()
+
+  ' Cierre de la actividad
+  S --> V : 6.1: cerrar()
+
+  ' Enlaces estructurales
+  V -- P : registra
+  V -- R : define
+  P -- R : rol asignado
+}
+
+package "Consulta del historial y resolución de solicitudes" {
+
+  object "alumno : Alumno" as A
+  object "secretario : Secretario" as S2
+  object "solicitud : Solicitud" as Q
+  object "historial : HistorialExtracurricular" as H
+  object "categoria : Categoria" as C
+
+  ' Operaciones del alumno
+  A --> A : 7: consultarHistorial()\n8: crearSolicitud()
+
+  ' Creación de la solicitud
+  A --> Q : 8.1: «create» [PENDIENTE]
+  A -- H : posee
+
+  ' Resolución por parte del secretario
+  S2 --> S2 : 9: resolverSolicitud()
+
+  S2 --> Q : 9.1: validarRequisitos()\n9.2a [válida y aprobada]: aceptar()\n9.2b [en otro caso]: rechazar()
+
+  ' Comprobación del tipo de solicitud
+  Q --> H : 9.1.1a [CONVALIDACION_OPTATIVA]:\npuedeConvalidarOptativa()\n9.1.1b [ACREDITACION_HISTORIAL]:\ntieneCreditos()
+
+  ' Cálculo de créditos
+  H --> H : 9.1.1a.1: calcularCreditosValidables()\n9.1.1a.1.1 *[por categoría]:\ncalcularCreditosValidablesPorCategoria()\n9.1.1a.1.1.1: calcularCreditosPorCategoria()
+
+  ' Aplicación del límite por categoría
+  H --> C : 9.1.1a.1.1.2: aplicarTope()
+
+  ' Descuento de créditos
+  S2 --> H : 9.3 [ACEPTADA y CONVALIDACION_OPTATIVA]:\ndescontarCreditos()
+}
+
+@enduml

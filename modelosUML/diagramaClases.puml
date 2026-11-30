@@ -1,0 +1,140 @@
+@startuml
+title Diagrama de Clases - Actividades Extracurriculares UNEATLÁNTICO (v5.10)
+
+skinparam classAttributeIconSize 0
+hide empty methods
+
+enum EstadoParticipacion {
+  APTO
+  EN_CURSO
+  NO_APTO
+}
+
+enum TipoSolicitud {
+  CONVALIDACION_OPTATIVA
+  ACREDITACION_HISTORIAL
+}
+
+enum EstadoSolicitud {
+  PENDIENTE
+  ACEPTADA
+  RECHAZADA
+}
+
+class Usuario {
+  dni
+  nombre 
+  apellidos
+  correoInstitucional 
+}
+
+class Secretario {
+  crearActividad()
+  eliminarActividad()
+  asignarOrganizador()
+  cerrarActividad()
+  modificarActividadCerrada()
+  resolverSolicitud()
+}
+
+class Organizador {
+  anadirMiembro()
+  editarMiembro()
+  eliminarMiembro()
+  asignarRol()
+  validarRequisitos()
+  exportarExcelMiembros()
+  consultarActividadesOtrosCursos()
+}
+
+class Alumno {
+  numeroCarnet 
+  consultarHistorial()
+  crearSolicitud()
+}
+
+class HistorialExtracurricular {
+  creditosAcumulados
+  creditosPorCategoria
+  creditosValidablesPorCategoria
+  creditosCanjeados
+  creditosDisponibles
+  calcularCreditosPorCategoria()
+  calcularCreditosValidablesPorCategoria()
+  calcularCreditosValidables()
+  tieneCreditos()
+  puedeConvalidarOptativa()
+  filtrarPorCurso()
+  filtrarPorCategoria()
+  descontarCreditos()
+}
+
+class Categoria {
+  nombre
+  maxCreditosValidables
+  aplicarTope()
+  cumpleTopeCategoria()
+}
+
+class Actividad {
+  nombre 
+  descripcion 
+  departamento 
+  cursoAcademico
+  cerrada 
+  cerrar() 
+  esEditablePor()
+}
+
+class RolParticipacion {
+  nombre 
+  creditos
+  descripcionRequisitos
+}
+
+class Participacion {
+  creditosAsignados
+  estado 
+  codigoDiploma 
+  establecerRol()
+  validarCumplimiento()
+  emitirDiploma()
+}
+
+class Solicitud {
+  fecha
+  tipo
+  creditosSolicitados
+  estado
+  observaciones
+  validarRequisitos()
+  aceptar()
+  rechazar()
+}
+
+' Herencia
+Usuario <|-- Secretario
+Usuario <|-- Organizador
+Usuario <|-- Alumno
+
+' Asociaciones
+Categoria "1" -- "0..*" Actividad : clasifica >
+Secretario "1..*" -- "0..*" Actividad : supervisa >
+Organizador "1" -- "0..*" Actividad : coordina >
+
+Actividad "1" *-- "1..*" RolParticipacion : define >
+Actividad "1" *-- "0..*" Participacion : registra >
+RolParticipacion "1" -- "0..*" Participacion : aplica a >
+
+Alumno "1" *-- "1" HistorialExtracurricular : posee >
+HistorialExtracurricular "1" o-- "0..*" Participacion : acumula >
+
+Alumno "1" -- "0..*" Solicitud : presenta >
+Secretario "0..1" -- "0..*" Solicitud : resuelve >
+
+' Dependencias con enumeraciones
+Participacion ..> EstadoParticipacion
+Solicitud ..> TipoSolicitud
+Solicitud ..> EstadoSolicitud
+
+@enduml

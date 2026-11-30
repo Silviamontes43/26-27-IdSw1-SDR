@@ -1,0 +1,44 @@
+@startuml
+title Diagrama de Estados - Acreditación de actividad
+
+hide empty description
+
+[*] --> NoCreada
+
+state "Actividad no creada" as NoCreada
+state "Actividad creada" as Creada
+state "Actividad abierta" as Abierta
+state "Añaden al alumno" as Añadir
+state "Alumno realiza la actividad" as Participa
+state "Finaliza la actividad" as Finaliza
+state "Organizador valida requisitos" as Validacion
+state "Acreditación válida" as Valida
+state "Acreditación no válida" as NoValida
+state "Incorporar creditos" as Acreditada
+
+NoCreada --> Creada : Organizador registra la actividad
+
+Creada --> Abierta: Organizador abre la actividad
+
+Abierta --> Añadir: Alumno se inscribe en actividad
+
+Añadir --> Participa: Actividad en curso
+
+Participa --> Finaliza: Cierra actividad
+
+Finaliza --> Validacion : Acreditación a validar
+
+Validacion --> Valida : Es apto \t\t\t
+
+Validacion --> NoValida : No es apto\t\t\t
+
+Valida --> Acreditada 
+
+NoValida --> [*] : Acreditación no reconocida
+Acreditada --> [*] : Incorporar actividad al historial
+
+note right of Añadir
+El organizador añade los datos del alumno y roles.
+end note
+
+@enduml

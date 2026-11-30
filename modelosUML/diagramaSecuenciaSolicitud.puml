@@ -1,0 +1,33 @@
+
+title Diagrama de Secuencia - Solicitud de Créditos
+actor Alumno
+participant Sistema
+participant HistorialExtracurricular as Historial
+participant Solicitud
+
+== Fase 1: Solicitud de acreditación del historial ==
+Alumno -> Sistema : acreditarHistorial()
+Sistema -> Historial : getCreditosAcumulados()
+Historial --> Sistema : creditosAcumulados
+
+alt creditosAcumulados > 0
+    Sistema --> Alumno : resumen de méritos acumulados
+    Alumno -> Sistema : confirmarEnvio()
+    Sistema -> Solicitud : crearSolicitud(ACREDITACION_HISTORIAL)
+    Solicitud --> Sistema : solicitud PENDIENTE
+    Sistema --> Alumno : justificante de solicitud
+else sin créditos acumulados
+    Sistema --> Alumno : aviso: se requieren créditos acumulados
+end
+
+== Fase 2: Solicitud de convalidación de optativa ==
+Alumno -> Sistema : convalidarOptativa()
+Sistema -> Historial : calcularCreditosValidables()
+Historial --> Sistema : creditosValidables
+Sistema --> Alumno : resumen de créditos validables
+Alumno -> Sistema : confirmarEnvio(creditosSolicitados)
+Sistema -> Solicitud : crearSolicitud(CONVALIDACION_OPTATIVA, creditosSolicitados)
+Solicitud --> Sistema : solicitud PENDIENTE
+Sistema -> Historial : descontarCreditos(creditosSolicitados)
+Historial --> Sistema : saldo actualizado
+Sistema --> Alumno : justificante de solicitud

@@ -1,0 +1,41 @@
+@startuml
+title Diagrama de Secuencia - Gestión de Actividades Extracurriculares
+actor Organizador
+participant Sistema
+participant Actividad
+participant "Participación" as Participacion
+participant "Historial Extracurricular" as Historial
+
+== Fase 1: Alta de participante y asignación de rol ==
+Organizador -> Sistema : registrarParticipante()
+Sistema -> Actividad : comprobarEditable()
+Actividad --> Sistema : editable
+
+alt Actividad editable
+    Organizador -> Sistema : asignarRol()
+    Sistema -> Actividad : obtenerCreditos()
+    Actividad --> Sistema : creditos
+    Sistema -> Participacion : crearParticipacion()
+    Sistema -> Participacion : asignarRol()
+    Sistema -> Participacion : asignarCreditos()
+    Sistema -> Participacion : establecerEstado(EN_CURSO)
+    Sistema -> Historial : registrarParticipacion()
+    Historial --> Sistema : confirmacion
+    Sistema --> Organizador : participacion registrada
+else Actividad no editable
+    Sistema --> Organizador : operacion denegada
+end
+
+== Fase 2: Validación de cumplimiento ==
+Organizador -> Sistema : validarCumplimiento()
+
+alt Participante apto
+    Sistema -> Participacion : establecerEstado(APTO)
+    Sistema -> Participacion : generarDiploma()
+    Participacion --> Sistema : diploma generado
+    Sistema --> Organizador : validacion correcta
+else Participante no apto
+    Sistema -> Participacion : establecerEstado(NO_APTO)
+    Sistema --> Organizador : validacion no superada
+end
+@enduml
