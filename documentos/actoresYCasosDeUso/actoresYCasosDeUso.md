@@ -5,7 +5,7 @@
 
 Representa a cualquier persona de la universidad autenticada en la plataforma (identificada por `dni`, `nombre`, `apellidos` y `correoInstitucional`). No se instancia directamente: de este actor heredan `Secretario`, `Organizador` y `Alumno` para evitar la duplicidad de casos de uso comunes.
 
-> **Nota de modelado:** Los tres perfiles principales son excluyentes entre sí (una misma persona no puede actuar simultáneamente como alumno y como organizador). Asimismo, el **departamento** no se modela como actor, sino como un dato descriptivo de la actividad.
+> **Nota:** Los tres perfiles principales son excluyentes entre sí (una misma persona no puede actuar simultáneamente como alumno y como organizador).
 
 | Caso de Uso | Descripción |
 | :--- | :--- |
