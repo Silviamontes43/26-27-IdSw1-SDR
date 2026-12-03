@@ -1,77 +1,117 @@
-@startuml
-title Diagrama de colaboración - Actividades Extracurriculares UNEATLÁNTICO (v5.10)
 
+@startuml
+title Diagrama de Colaboración - Actividades Extracurriculares UNEATLÁNTICO (v5.10)
+
+' Configuración visual
+skinparam backgroundColor #FFFFFF
 skinparam shadowing false
-skinparam defaultFontSize 16
-skinparam objectBackgroundColor #EDF4FA
-skinparam objectBorderColor #34465B
-skinparam ArrowColor #34465B
-skinparam nodesep 90
-skinparam ranksep 110
-skinparam linetype polyline
+skinparam linetype ortho
+skinparam ArrowColor #181818
+skinparam ArrowThickness 2
+skinparam defaultFontSize 14
+skinparam nodesep 100
+skinparam ranksep 120
+skinparam roundcorner 5
+
+skinparam object {
+    BackgroundColor #F1F1F1
+    BorderColor #181818
+    BorderThickness 1.5
+    FontColor #000000
+    FontStyle bold
+}
+
+skinparam note {
+    BackgroundColor #F1F1F1
+    BorderColor #181818
+}
 
 top to bottom direction
+hide empty members
 
-package "Gestión de actividades y participaciones" {
+' Objetos del sistema
 
-  object "secretario : Secretario" as S
-  object "organizador : Organizador" as O
-  object "actividad : Actividad" as V
-  object "participacion : Participacion" as P
-  object "rol : RolParticipacion" as R
+object "alumno : Alumno" as A
+object "secretario : Secretario" as S
+object "organizador : Organizador" as O
 
-  ' Operaciones del secretario
-  S --> S : 1: crearActividad()\n2: asignarOrganizador()\n6: cerrarActividad()
+object "historial : HistorialExtracurricular" as H
+object "solicitud : Solicitud" as Q
+object "actividad : Actividad" as T
+object "categoria : Categoria" as C
 
-  ' Operaciones del organizador
-  O --> O : 3: anadirMiembro()\n4: asignarRol()\n5: validarRequisitos()
+object "rol : RolParticipacion" as R
+object "participacion : Participacion" as P
 
-  ' Comprobación de permisos
-  O --> V : 3.1: esEditablePor()\n4.1: esEditablePor()\n5.1: esEditablePor()
+' Nota del actor abstracto
 
-  ' Gestión de la participación
-  O --> P : 3.2 [editable]: «create»\n3.3 [editable]: establecerRol()\n4.2 [editable]: establecerRol()\n5.2 [editable]: validarCumplimiento()\n5.3 [editable y APTO]: emitirDiploma()
+note as N
+    Usuario (abstracto):
+    Iniciar sesión
+    Cerrar sesión
+    Consultar perfil
 
-  ' Cierre de la actividad
-  S --> V : 6.1: cerrar()
+    Escenarios independientes:
+    n.m = escenario y mensaje.
+end note
 
-  ' Enlaces estructurales
-  V -- P : registra
-  V -- R : define
-  P -- R : rol asignado
-}
+' Distribución visual de los objetos
 
-package "Consulta del historial y resolución de solicitudes" {
+N -[hidden]down-> A
 
-  object "alumno : Alumno" as A
-  object "secretario : Secretario" as S2
-  object "solicitud : Solicitud" as Q
-  object "historial : HistorialExtracurricular" as H
-  object "categoria : Categoria" as C
+A -[hidden]right-> S
+S -[hidden]right-> O
 
-  ' Operaciones del alumno
-  A --> A : 7: consultarHistorial()\n8: crearSolicitud()
+H -[hidden]right-> Q
+Q -[hidden]right-> T
+T -[hidden]right-> C
 
-  ' Creación de la solicitud
-  A --> Q : 8.1: «create» [PENDIENTE]
-  A -- H : posee
+T -[hidden]down-> R
+R -[hidden]down-> P
 
-  ' Resolución por parte del secretario
-  S2 --> S2 : 9: resolverSolicitud()
+' =====================================
+' COLABORACIONES DEL ALUMNO
+' =====================================
 
-  S2 --> Q : 9.1: validarRequisitos()\n9.2a [válida y aprobada]: aceptar()\n9.2b [en otro caso]: rechazar()
+A -down-> H : 1.1: consultarHistorial()\n1.2: filtrarPorCurso(curso)\n1.3: filtrarPorCategoria(categoria)\n2.1: tieneCreditos()\n3.1: puedeConvalidarOptativa()
 
-  ' Comprobación del tipo de solicitud
-  Q --> H : 9.1.1a [CONVALIDACION_OPTATIVA]:\npuedeConvalidarOptativa()\n9.1.1b [ACREDITACION_HISTORIAL]:\ntieneCreditos()
+H -down-> P : 1.4: consultar participaciones aptas
 
-  ' Cálculo de créditos
-  H --> H : 9.1.1a.1: calcularCreditosValidables()\n9.1.1a.1.1 *[por categoría]:\ncalcularCreditosValidablesPorCategoria()\n9.1.1a.1.1.1: calcularCreditosPorCategoria()
+H --> C : 1.5: aplicarTope(creditos)
 
-  ' Aplicación del límite por categoría
-  H --> C : 9.1.1a.1.1.2: aplicarTope()
+A --> Q : 2.2: crearSolicitud\n(ACREDITACION_HISTORIAL)\n3.2: crearSolicitud\n(CONVALIDACION_OPTATIVA)\n4.1: consultar estado y certificado
 
-  ' Descuento de créditos
-  S2 --> H : 9.3 [ACEPTADA y CONVALIDACION_OPTATIVA]:\ndescontarCreditos()
-}
+A --> P : 21.1: emitirDiploma() [APTO]
+
+' =====================================
+' COLABORACIONES DEL SECRETARIO
+' =====================================
+
+S -down-> Q : 5.1: revisar solicitud pendiente\n5.4: aceptar() / rechazar(motivo)
+
+Q -left-> H : 5.2: validarRequisitos(historial)\n5.3: consultar saldo e historial
+
+S --> H : 5.5: descontarCreditos(6)\n[optativa aceptada]\n6.1: consultar historial del alumno
+
+S --> T : 7.1: crearActividad(actividad)\n8.1: asignarOrganizador\n(actividad, organizador)\n9.1: editar / eliminar actividad\n10.1: cerrarActividad(actividad)\n11.1: modificarActividadCerrada\n(actividad)\n12.1: consultar actividades
+
+S --> C : 13.1: gestionar categorias
+
+T -down-> R : 7.2: definir al menos un rol\n14.1: gestionar roles
+
+T -right-> C : 7.3: asociar categoria
+
+' =====================================
+' COLABORACIONES DEL ORGANIZADOR
+' =====================================
+
+O -down-> T : 15.1: consultar actividades\nasignadas / participantes\n16.1: esEditablePor(organizador)\n17.1: exportarExcelMiembros(actividad)\n18.1: consultarActividadesOtrosCursos(curso)
+
+T --> P : 16.2: registrar / editar /\neliminar participacion
+
+O --> P : 19.1: establecerRol(rol)\n20.1: validarCumplimiento(apto)
+
+P -up-> R : 19.2: obtener creditos del rol
 
 @enduml
+
