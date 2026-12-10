@@ -16,7 +16,7 @@
 ### 2. Modelo del Dominio
 | Artefacto UML | Enlace UML | Enlace SVG | 
 | :--- | :--- | :--- |
-| **Diagrama de Clases** | [`diagramaClases`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaClases.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClases.svg) [`👁️`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClasesVisual.png) |
+| **Diagrama de Clases** | [`diagramaClases`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaClases.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClases.svg) [`👁️`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClasesVisual.svg) |
 | **Diagrama de Objetos 1** | [`diagramarResolucion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaObjetosResolucion.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaObjetosResolucion.svg)|
 | **Diagrama de Objetos 2** | [`diagramaActividad`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaObjetosActividad.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaObjetosAcitvidad.svg) |
 | **Diagrama de Objetos 3** | [`diagramaEvaluacion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaObjetosEvaluacion.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaObjetosEvaluacion.svg) |
