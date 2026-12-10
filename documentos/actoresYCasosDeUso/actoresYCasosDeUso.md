@@ -1,5 +1,11 @@
 # Actores y Casos de Uso
 ---
+|Proyectos|
+|:-:|
+|![Actores y Casos de Uso — Dimensión Proyecto](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaCasosDeUso.svg)|
+|<div align=right><sup><i>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaCasosDeUso.puml)</i></sup></div>|
+
+
 
 ## Actor Abstracto: `Usuario`
 
