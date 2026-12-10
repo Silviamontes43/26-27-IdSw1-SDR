@@ -9,32 +9,32 @@
 
 ### 1. Disciplina de Requisitos
 * **Información de reuniones**
-  * 📄 [Reunión 1](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/documento/sesiones/sesion1)
-  * 📄 [Reunión 2](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/documento/sesiones/sesion2)
-  * 📄 [Reunión 3](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/grupo-5/documento/sesiones/sesion3)
+  * 📄 [Reunión 1](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/main/documentos/sesiones/sesion1))
+  * 📄 [Reunión 2](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/main/documento/sesiones/sesion2)
+  * 📄 [Reunión 3](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/main/documento/sesiones/sesion3)
 
 ### 2. Modelo del Dominio
 | Artefacto UML | Enlace UML | Enlace SVG | 
 | :--- | :--- | :--- |
-| **Diagrama de Clases** | [`diagramaClases`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaClases.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaClases.svg) [`👁️`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaClasesVisual.png) |
-| **Diagrama de Objetos 1** | [`diagramarResolucion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaObjetosResolucion.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaObjetosResolucion.svg)|
-| **Diagrama de Objetos 2** | [`diagramaActividad`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaObjetosActividad.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaObjetosAcitvidad.svg) |
-| **Diagrama de Objetos 3** | [`diagramaEvaluacion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaObjetosEvaluacion.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaEvaluacion.svg) |
-| **Diagrama de Actividades** | [`diagramaActividades`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/DiagramaActividades.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaActividades.svg) |
-| **Diagrama de Estados 1** | [`diagramaAcreditacion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaEstadosAcreditacion.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaEstadosAcreditacion.svg) |
-| **Diagrama de Estados 2** | [`diagramaHistorial`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaEstadoSolicitudHistorial.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaEstadosSolicitudHistorial.svg) |
-| **Diagrama de Estados 3** | [`diagramaCreditos`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaEstadosSolicitudCreditos.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaEstadosSolicitudConvalidacion.svg) |
-| **Diagrama de Secuencia1** | [`diagramaSecuencia`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaSecuenciaSolicitud.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaSecuenciaSolicitud.svg) |
-| **Diagrama de Secuencia2** | [`diagramaSecuencia`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaSecuenciasActividades.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaSecuenciaActividades.svg) |
-| **Diagrama de Colaboración** | [`diagramaColaboracion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/modelosUML/diagramaColaboracion.puml)| [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/images/diagramaColaboracion.svg) |
+| **Diagrama de Clases** | [`diagramaClases`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaClases.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClases.svg) [`👁️`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClasesVisual.png) |
+| **Diagrama de Objetos 1** | [`diagramarResolucion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaObjetosResolucion.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaObjetosResolucion.svg)|
+| **Diagrama de Objetos 2** | [`diagramaActividad`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaObjetosActividad.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaObjetosAcitvidad.svg) |
+| **Diagrama de Objetos 3** | [`diagramaEvaluacion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaObjetosEvaluacion.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaEvaluacion.svg) |
+| **Diagrama de Actividades** | [`diagramaActividades`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/DiagramaActividades.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaActividades.svg) |
+| **Diagrama de Estados 1** | [`diagramaAcreditacion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaEstadosAcreditacion.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaEstadosAcreditacion.svg) |
+| **Diagrama de Estados 2** | [`diagramaHistorial`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaEstadoSolicitudHistorial.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupomain/images/diagramaEstadosSolicitudHistorial.svg) |
+| **Diagrama de Estados 3** | [`diagramaCreditos`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaEstadosSolicitudCreditos.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaEstadosSolicitudConvalidacion.svg) |
+| **Diagrama de Secuencia1** | [`diagramaSecuencia`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaSecuenciaSolicitud.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaSecuenciaSolicitud.svg) |
+| **Diagrama de Secuencia2** | [`diagramaSecuencia`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaSecuenciasActividades.puml) | [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaSecuenciaActividades.svg) |
+| **Diagrama de Colaboración** | [`diagramaColaboracion`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaColaboracion.puml)| [`📸`](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaColaboracion.svg) |
 
 ### 3. Casos de Uso
 * **Actividades de modelado**
-  * ✅ [Encontrar actores y casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/documento/actoresYCasosDeUso/actoresYCasosDeUso.md)
-  * ✅ [Priorizar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/documento/actoresYCasosDeUso/priorizarCasosUso.md)
-  * ✅ [Detallar casos de uso](http://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/documento/actoresYCasosDeUso/detallarCasosUso.md)
-  * ✅ [Prototipar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/documento/actoresYCasosDeUso/prototiparCasosUso.md)
-  * ✅ [Estructurar el modelo de casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/grupo-5/documento/actoresYCasosDeUso/estructurarCasosUso.md)
+  * ✅ [Encontrar actores y casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/actoresYCasosDeUso.md)
+  * ✅ [Priorizar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/priorizarCasosUso.md)
+  * ✅ [Detallar casos de uso](http://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/detallarCasosUso.md)
+  * ✅ [Prototipar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/prototiparCasosUso.md)
+  * ✅ [Estructurar el modelo de casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/estructurarCasosUso.md)
 
 ---
 
