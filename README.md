@@ -30,11 +30,11 @@
 
 ### 3. Casos de Uso
 * **Actividades de modelado**
-  * ✅ [Encontrar actores y casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/actoresYCasosDeUso.md)
-  * ✅ [Priorizar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/priorizarCasosUso.md)
-  * ✅ [Detallar casos de uso](http://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/detallarCasosUso.md)
-  * ✅ [Prototipar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/prototiparCasosUso.md)
-  * ✅ [Estructurar el modelo de casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documento/actoresYCasosDeUso/estructurarCasosUso.md)
+  * ✅ [Encontrar actores y casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/actoresYCasosDeUso.md)
+  * ✅ [Priorizar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/priorizarCasosUso.md)
+  * ✅ [Detallar casos de uso](http://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso.md)
+  * ✅ [Prototipar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/prototiparCasosUso.md)
+  * ✅ [Estructurar el modelo de casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/estructurarCasosUso.md)
 
 ---
 
