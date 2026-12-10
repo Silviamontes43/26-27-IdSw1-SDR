@@ -10,8 +10,8 @@
 ### 1. Disciplina de Requisitos
 * **Información de reuniones**
   * 📄 [Reunión 1](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/main/documentos/sesiones/sesion1)
-  * 📄 [Reunión 2](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/main/documento/sesiones/sesion2)
-  * 📄 [Reunión 3](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/main/documento/sesiones/sesion3)
+  * 📄 [Reunión 2](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/main/documentos/sesiones/sesion2)
+  * 📄 [Reunión 3](https://github.com/Silviamontes43/26-27-IdSw1-SDR/tree/main/documentos/sesiones/sesion3)
 
 ### 2. Modelo del Dominio
 | Artefacto UML | Enlace UML | Enlace SVG | 
