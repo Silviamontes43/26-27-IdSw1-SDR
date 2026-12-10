@@ -1,0 +1,44 @@
+@startuml diagramaContexto_Alumno
+
+left to right direction
+skinparam linetype polyline
+
+state SESION_CERRADA
+state SISTEMA_DISPONIBLE
+
+state PERFIL_ABIERTO
+state CATEGORIAS_ABIERTO
+state ACTIVIDADES_ABIERTO
+state HISTORIAL_ABIERTO
+state MIS_SOLICITUDES_ABIERTO
+state SOLICITUD_ABIERTO
+
+[*] --> SESION_CERRADA
+
+SESION_CERRADA --> SISTEMA_DISPONIBLE : iniciarSesion()
+SISTEMA_DISPONIBLE --> SESION_CERRADA : cerrarSesion()
+
+SISTEMA_DISPONIBLE --> PERFIL_ABIERTO : consultarPerfil()
+SISTEMA_DISPONIBLE --> CATEGORIAS_ABIERTO : consultarCategorias()
+SISTEMA_DISPONIBLE --> ACTIVIDADES_ABIERTO : consultarActividades()
+SISTEMA_DISPONIBLE --> HISTORIAL_ABIERTO : consultarHistorialExtracurricular()
+SISTEMA_DISPONIBLE --> MIS_SOLICITUDES_ABIERTO : consultarEstadoSolicitudes()
+
+PERFIL_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+CATEGORIAS_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+ACTIVIDADES_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+HISTORIAL_ABIERTO --> HISTORIAL_ABIERTO : descargarDiploma()
+HISTORIAL_ABIERTO --> SOLICITUD_ABIERTO : solicitarAcreditacionHistorial()
+HISTORIAL_ABIERTO --> SOLICITUD_ABIERTO : solicitarConvalidacionOptativa()
+HISTORIAL_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+MIS_SOLICITUDES_ABIERTO --> SOLICITUD_ABIERTO : solicitarAcreditacionHistorial()
+MIS_SOLICITUDES_ABIERTO --> SOLICITUD_ABIERTO : solicitarConvalidacionOptativa()
+MIS_SOLICITUDES_ABIERTO --> MIS_SOLICITUDES_ABIERTO : descargarCertificadoAcreditacion()
+MIS_SOLICITUDES_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+SOLICITUD_ABIERTO --> MIS_SOLICITUDES_ABIERTO : consultarEstadoSolicitudes()
+SOLICITUD_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+@enduml
