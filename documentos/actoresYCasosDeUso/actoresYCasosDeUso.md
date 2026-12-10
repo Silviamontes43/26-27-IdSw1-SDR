@@ -59,7 +59,7 @@ Responsable de coordinar una o varias actividades (por ejemplo, la Liga de Debat
 
 ---
 
-### Actor: `Alumno` *(hereda de `Usuario`)*
+## Actor: `Alumno` *(hereda de `Usuario`)*
 
 Estudiante de la universidad. No registra sus propias participaciones (función exclusiva del organizador); únicamente consulta su historial, descarga sus diplomas y tramita solicitudes ante Secretaría.
 
@@ -73,4 +73,16 @@ Estudiante de la universidad. No registra sus propias participaciones (función 
 | **Descargar certificado de acreditación** | Descarga el certificado oficial una vez que Secretaría ha aceptado su solicitud de acreditación de historial. |
 
 ---
+## Diagrama de Contexto
 
+|Secretario|Organizador|
+|:-:|:-:|
+|![Actores y Casos de Uso — Secretario](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaContextoSecretario.svg)|![Actores y Casos de Uso — Organizador](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaContextoOrganizador.svg)|
+|<div align=right><sup><i>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaContextoSecretario.puml)</i></sup></div>|<div align=right><sup><i>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaContextoOrganizador.puml)</i></sup></div>|
+
+|Alumno|
+|:-:|
+|![Actores y Casos de Uso — Alumno](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaContextoAlumno.svg)|
+|<div align=right><sup><i>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaContextoAlumno.puml)</i></sup></div>|
+
+</div>
