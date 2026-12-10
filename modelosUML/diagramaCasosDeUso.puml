@@ -1,0 +1,122 @@
+@startuml
+title Diagrama de Actores y Casos de Uso - Actividades Extracurriculares UNEATLÁNTICO
+
+left to right direction
+skinparam packageStyle folder
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI", Arial, sans-serif
+skinparam defaultFontSize 12
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.2
+
+skinparam actor {
+  BackgroundColor #EBF5FB
+  BorderColor #1B4F72
+  FontColor #1B365D
+  FontStyle bold
+}
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  FontColor #1E293B
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4F72
+  FontColor #1E293B
+}
+
+' ==================== ACTORES ====================
+
+actor "Usuario" as Usuario
+actor "Secretario" as Secretario
+actor "Organizador" as Organizador
+actor "Alumno" as Alumno
+
+Usuario <|-- Secretario
+Usuario <|-- Organizador
+Usuario <|-- Alumno
+
+' ==================== PAQUETES DE CASOS DE USO ====================
+
+package "Autenticación y Perfil" {
+  usecase "Iniciar sesión" as UC_Login
+  usecase "Cerrar sesión" as UC_Logout
+  usecase "Consultar perfil" as UC_Perfil
+}
+
+package "Gestión de Catálogo y Actividades" {
+  usecase "Gestionar categorías" as UC_Categorias
+  usecase "Crear actividad" as UC_CrearAct
+  usecase "Editar actividad" as UC_EditarAct
+  usecase "Eliminar actividad" as UC_EliminarAct
+  usecase "Asignar organizador" as UC_AsignarOrg
+  usecase "Cambiar organizador" as UC_CambiarOrg
+  usecase "Abrir actividad" as UC_AbrirAct
+  usecase "Cerrar actividad" as UC_CerrarAct
+  usecase "Consultar actividades" as UC_ConsAct
+  usecase "Consultar categorias" as UC_ConsCat
+}
+
+package "Gestión de Participantes y Evaluación" {
+  usecase "Añadir miembro a actividad" as UC_AnadirMiembro
+  usecase "Editar miembro" as UC_EditarMiembro
+  usecase "Eliminar miembro" as UC_EliminarMiembro
+  usecase "Asignar rol de participación" as UC_AsignarRol
+  usecase "Consultar participantes" as UC_ConsPart
+  usecase "Validar requisitos de aptitud" as UC_ValidarReq
+  usecase "Exportar miembros a Excel" as UC_ExportarExcel
+}
+
+package "Expediente, Diplomas y Solicitudes" {
+  usecase "Consultar historial extracurricular" as UC_HistorialAlu
+  usecase "Descargar diploma" as UC_Diploma
+  usecase "Solicitar acreditación de historial" as UC_SolAcred
+  usecase "Solicitar convalidación de optativa" as UC_SolConv
+  usecase "Consultar estado de solicitudes" as UC_EstadoSol
+  usecase "Consultar solicitudes" as UC_ConsSolSec
+  usecase "Descargar certificado de acreditación" as UC_Certificado
+  usecase "Consultar historial de un alumno" as UC_HistorialSec
+  usecase "Resolver solicitud" as UC_ResolverSol
+}
+
+' ==================== ASOCIACIONES ACTOR - CASO DE USO ====================
+
+Usuario --> UC_Login
+Usuario --> UC_Logout
+Usuario --> UC_Perfil
+
+Secretario --> UC_Categorias
+Secretario --> UC_CrearAct
+Secretario --> UC_EditarAct
+Secretario --> UC_EliminarAct
+Secretario --> UC_AsignarOrg
+Secretario --> UC_CambiarOrg
+Secretario --> UC_AbrirAct
+Secretario --> UC_CerrarAct
+Secretario --> UC_ConsAct
+Secretario --> UC_ConsCat
+Secretario --> UC_ConsSolSec
+Secretario --> UC_HistorialSec
+Secretario --> UC_ResolverSol
+
+Organizador --> UC_AnadirMiembro
+Organizador --> UC_EditarMiembro
+Organizador --> UC_EliminarMiembro
+Organizador --> UC_AsignarRol
+Organizador --> UC_ConsPart
+Organizador --> UC_ValidarReq
+Organizador --> UC_ExportarExcel
+
+Alumno --> UC_HistorialAlu
+Alumno --> UC_Diploma
+Alumno --> UC_SolAcred
+Alumno --> UC_SolConv
+Alumno --> UC_EstadoSol
+Alumno --> UC_Certificado
+
+@enduml
