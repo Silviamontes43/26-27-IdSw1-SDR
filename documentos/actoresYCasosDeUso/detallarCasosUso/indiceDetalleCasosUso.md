@@ -1,6 +1,5 @@
 # Índice y Especificación de Casos de Uso
 
----
 
 ## 1. Prioridad Alta 
 
