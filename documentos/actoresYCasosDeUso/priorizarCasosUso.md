@@ -2,12 +2,12 @@
 
 ---
 
-Para planificar el desarrollo incremental de la plataforma de **Actividades Extracurriculares (UNEATLÁNTICO)**, se ha aplicado el método **MoSCoW** (*Must Have*, *Should Have*, *Could Have*, *Won't Have*).
+Para planificar el desarrollo incremental de la plataforma de **Actividades Extracurriculares **, se ha aplicado el método **MoSCoW**.
 
 El criterio principal de ordenación responde a las **dependencias funcionales y reglas de negocio** del sistema:
 
 ```text
-Configuración de Catálogo ──▶ Gestión de Participantes ──▶ Evaluación y Cierre ──▶ Trámites y Certificados
+Configuración de Catálogo --> Gestión de Participantes --> Evaluación y Cierre --> Trámites y Certificados
 ```
 
 ---
@@ -78,16 +78,3 @@ Aportan comodidad en la gestión diaria, facilitan la exportación de datos o re
 | **`Organizador`** | **Consultar actividades de otros cursos** | Consulta histórica en modo **solo lectura** de cursos anteriores; no afecta a la operativa del curso vigente. |
 
 ---
-
-## Planificación por Iteraciones de Desarrollo
-
-Con base en la priorización anterior, la implementación se estructura en **4 iteraciones incrementales**:
-
-1. **Iteración 1 — Autenticación y Catálogo Base:**
-   * Acceso al sistema (`Usuario`) y gestión completa de categorías, creación de actividades, definición de roles y asignación de organizadores (`Secretario`).
-2. **Iteración 2 — Gestión de Participantes y Evaluación:**
-   * Inscripción y gestión de alumnos (`Organizador`), validación de requisitos (`apto`/`no apto`), cierre de actividad (`Secretario`) y consulta del resumen de créditos (`Alumno`).
-3. **Iteración 3 — Solicitudes y Documentación Oficial:**
-   * Tramitación y resolución de solicitudes de acreditación y convalidación (`Alumno` y `Secretario`), junto con la generación y descarga de diplomas y certificados en PDF.
-4. **Iteración 4 — Histórico y Casos Excepcionales:**
-   * Exportación de listados a Excel, consulta de cursos académicos anteriores, cambio de organizador y edición excepcional de actividades cerradas.
