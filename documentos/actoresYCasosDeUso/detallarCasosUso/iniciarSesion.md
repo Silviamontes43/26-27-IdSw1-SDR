@@ -7,7 +7,7 @@ El **Diagrama de Contexto** muestra la transición de alto nivel provocada por e
 
 <div align=center>
 
-|![](../images/contextoIniciarSesion.svg)<hr>[Código fuente](../modelosUML/contextoIniciarSesion.puml)|
+|![](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/detallarCasoUso/contextoIniciarSesion.md)|
 |:-:|
 
 </div>
@@ -71,7 +71,7 @@ El siguiente diagrama modela la lógica interna completa del caso de uso. Utiliz
 
 <div align=center>
 
-|![](../images/diagramaEstadosIniciarSesion.svg)<hr>[Código fuente](../modelosUML/diagramaEstadosIniciarSesion.puml)|
+|![][https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/detallarCasoUso/estadoIniciarSesion.md)<hr>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/detallarCasoUso/estadoIniciarSesion.md)|
 |:-:|
 
 </div>
