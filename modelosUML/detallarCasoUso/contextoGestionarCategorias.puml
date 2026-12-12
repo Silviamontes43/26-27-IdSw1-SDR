@@ -1,0 +1,12 @@
+@startuml contextoGestionarCategorias
+
+left to right direction
+skinparam linetype polyline
+
+state CATEGORIAS_ABIERTO
+
+[*] --> CATEGORIAS_ABIERTO
+
+CATEGORIAS_ABIERTO --> CATEGORIAS_ABIERTO : gestionarCategorias()
+
+@enduml
