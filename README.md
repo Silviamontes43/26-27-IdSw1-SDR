@@ -32,7 +32,7 @@
 * **Actividades de modelado**
   * ✅ [Encontrar actores y casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/actoresYCasosDeUso.md)
   * ✅ [Priorizar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/priorizarCasosUso.md)
-  * ⌛ [Detallar casos de uso](http://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso)
+  * ⌛ [Detallar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/indiceDetalleCasosUso.md)
   * ⌛ [Prototipar casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/prototiparCasosUso)
   * ⌛ [Estructurar el modelo de casos de uso](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/estructurarCasosUso)
 
