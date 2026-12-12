@@ -1,20 +1,41 @@
-#  Especificación Detallada: `iniciarSesion()`
+# 🔐 Especificación de Caso de Uso: `iniciarSesion()`
 ---
 
-## 📋 Ficha Técnica
+## 1. Contexto del Estado del Sistema
+
+El **Diagrama de Contexto** muestra la transición de alto nivel provocada por el caso de uso `iniciarSesion()`. El sistema parte del estado estable **`SESION_CERRADA`** y, tras autenticar al usuario, avanza al estado **`INICIO_ABIERTO`**.
+
+<div align=center>
+
+|![](../images/contextoIniciarSesion.svg)<hr>[Código fuente](../modelosUML/contextoIniciarSesion.puml)|
+|:-:|
+
+</div>
+
+---
+
+## 2. Especificación Detallada: `iniciarSesion()`
+
+A continuación se detalla el contrato funcional y las condiciones operativas necesarias para autenticar a cualquier miembro de la universidad en la plataforma de **Actividades Extracurriculares (UNEATLÁNTICO)**.
+
+### 📋 Ficha Técnica
 
 | Atributo | Descripción |
 | :--- | :--- |
 | **Caso de Uso** | `iniciarSesion()` |
 | **Actor Principal** | **Usuario** (`Secretario`, `Organizador`, `Alumno`) |
-| **Prioridad** | Alta |
+| **Prioridad** | Alta (*Must Have*) |
 | **Propósito** | Autenticar a un miembro de la universidad mediante sus credenciales institucionales y cargar la vista inicial correspondiente a su perfil exclusivo. |
 | **Precondiciones** | • El sistema se encuentra en el estado `SESION_CERRADA`.<br>• El usuario dispone de una cuenta activa registrada en los sistemas de la universidad (`dni`, `nombre`, `apellidos`, `correoInstitucional`).<br>• El usuario tiene asignado un único perfil operativo en la plataforma (`Secretario`, `Organizador` o `Alumno`). |
 | **Postcondiciones** | • Se ha iniciado una sesión válida vinculada al usuario y a su rol exclusivo.<br>• El sistema transiciona al estado `INICIO_ABIERTO` mostrando las opciones habilitadas para su perfil. |
 
 ---
 
-### ✅ Flujo Principal (*Happy Path*)
+### 🔄 Flujo de Eventos
+
+La interacción sigue estrictamente el vocabulario de requisitos (sin referencias a componentes de interfaz gráfica ni intenciones internas del actor).
+
+#### ✅ Flujo Principal (*Happy Path*)
 
 | Paso | Interacción Actor — Sistema |
 | :---: | :--- |
@@ -24,7 +45,7 @@
 | **4** | El **sistema** registra la sesión activa y carga la pantalla inicial correspondiente a su perfil. |
 | **5** | El caso de uso finaliza y el **sistema** transiciona al estado `INICIO_ABIERTO`. |
 
-### ⚠️ Flujos Alternativos y Excepciones
+#### ⚠️ Flujos Alternativos y Excepciones
 
 | Código | Punto de desviación | Descripción y resolución del sistema |
 | :---: | :--- | :--- |
@@ -34,7 +55,7 @@
 
 ---
 
-## 2. Requisitos No Funcionales
+## 3. Requisitos No Funcionales
 
 Para garantizar un acceso seguro y fiable a la plataforma, el caso de uso `iniciarSesion()` está sujeto a los siguientes criterios de calidad:
 
@@ -44,13 +65,13 @@ Para garantizar un acceso seguro y fiable a la plataforma, el caso de uso `inici
 
 ---
 
-## 3. Diagrama de Estados Detallado (`iniciarSesion()`)
+## 4. Diagrama de Estados Detallado (`iniciarSesion()`)
 
 El siguiente diagrama modela la lógica interna completa del caso de uso. Utiliza nodos de decisión (`<<choice>>`) para representar las bifurcaciones de verificación de credenciales y asignación de rol, diferenciando visualmente la ruta exitosa (**verde**), la cancelación (**azul**) y las excepciones de acceso (**rojo**).
 
 <div align=center>
 
-|![](../images/DiagramaEstadosIniciarSesion.svg)<hr>[Código fuente](../modelosUML/diagramaEstadosIniciarSesion.puml)|
+|![](../images/diagramaEstadosIniciarSesion.svg)<hr>[Código fuente](../modelosUML/diagramaEstadosIniciarSesion.puml)|
 |:-:|
 
 </div>
