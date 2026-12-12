@@ -1,0 +1,80 @@
+@startuml gestionarCategorias
+
+skinparam linetype polyline
+
+CATEGORIAS_ABIERTO -[#green]-> gestionarCategorias
+note on link
+<b>Secretario</b> solicita gestionar categorías
+end note
+
+state gestionarCategorias as "gestionarCategorias()" {
+
+    state " " as EditandoDatos
+    state cOperacion <<choice>>
+    state cValidacion <<choice>>
+    state cDependencias <<choice>>
+
+    [*] -[#green]-> cOperacion
+    note on link
+    <b>Secretario</b> selecciona operación
+    end note
+
+    cOperacion -[#green]-> EditandoDatos
+    note on link
+    [crear o editar categoría]
+    <b>Sistema</b> solicita datos de la categoría
+    end note
+
+    EditandoDatos -[#green]-> cValidacion
+    note on link
+    <b>Secretario</b> introduce nombre, descripción y tope ECTS
+    end note
+
+    cValidacion -[#red]-> EditandoDatos
+    note on link
+    [nombre duplicado o tope ECTS <= 0]
+    <b>Sistema</b> muestra error de validación
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> guarda la categoría en el catálogo
+    end note
+
+    EditandoDatos -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> descarta los cambios
+    end note
+
+    cOperacion -[#green]-> cDependencias
+    note on link
+    [eliminar categoría]
+    <b>Sistema</b> comprueba actividades asociadas
+    end note
+
+    cDependencias -[#red]-> [*]
+    note on link
+    [tiene actividades asociadas]
+    <b>Sistema</b> bloquea eliminación e informa del motivo
+    end note
+
+    cDependencias -[#green]-> [*]
+    note on link
+    [sin actividades asociadas y confirmado]
+    <b>Sistema</b> elimina la categoría del catálogo
+    end note
+
+    cDependencias -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela confirmación
+    <b>Sistema</b> mantiene la categoría
+    end note
+}
+
+state CATEGORIAS_ABIERTO_2 as "CATEGORIAS_ABIERTO"
+
+gestionarCategorias -[#green]-> CATEGORIAS_ABIERTO_2
+
+@enduml
