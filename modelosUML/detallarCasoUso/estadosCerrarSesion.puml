@@ -1,0 +1,36 @@
+@startuml cerrarSesion
+
+skinparam linetype polyline
+
+VISTA_AUTENTICADA -[#green]-> cerrarSesion
+note on link
+<b>Usuario</b> solicita cerrar sesión
+end note
+
+state cerrarSesion as "cerrarSesion()" {
+
+    state c1 <<choice>>
+
+    [*] -[#green]-> c1
+    note on link
+    <b>Sistema</b> verifica estado de la sesión actual
+    end note
+
+    c1 -[#green]-> [*]
+    note on link
+    [sesión activa]
+    <b>Sistema</b> invalida sesión y limpia datos temporales
+    end note
+
+    c1 -[#blue]-> [*]
+    note on link
+    [sesión ya expirada]
+    <b>Sistema</b> limpia estado local sin error
+    end note
+}
+
+state SESION_CERRADA
+
+cerrarSesion -[#green]-> SESION_CERRADA
+
+@enduml
