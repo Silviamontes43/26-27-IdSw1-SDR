@@ -1,0 +1,67 @@
+@startuml crearActividad
+
+skinparam linetype polyline
+
+ACTIVIDADES_ABIERTO -[#green]-> crearActividad
+note on link
+<b>Secretario</b> solicita crear actividad
+end note
+
+state crearActividad as "crearActividad()" {
+
+    state " " as IntroduciendoDatos
+    state " " as DefiniendoRoles
+    state cValidacion <<choice>>
+
+    [*] -[#green]-> IntroduciendoDatos
+    note on link
+    <b>Sistema</b> solicita datos generales de la actividad
+    end note
+
+    IntroduciendoDatos -[#green]-> DefiniendoRoles
+    note on link
+    <b>Secretario</b> introduce nombre, descripción, departamento, curso y categoría
+    <b>Sistema</b> solicita roles de participación iniciales
+    end note
+
+    DefiniendoRoles -[#green]-> cValidacion
+    note on link
+    <b>Secretario</b> define roles (nombre, créditos, requisitos) y confirma
+    end note
+
+    cValidacion -[#red]-> DefiniendoRoles
+    note on link
+    [0 roles definidos]
+    <b>Sistema</b> bloquea alta (regla: mínimo 1 rol obligatorio)
+    end note
+
+    cValidacion -[#red]-> IntroduciendoDatos
+    note on link
+    [campos obligatorios incompletos o créditos <= 0]
+    <b>Sistema</b> muestra error de validación
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [datos válidos y >= 1 rol]
+    <b>Sistema</b> registra la actividad en estado abierta con sus roles
+    end note
+
+    IntroduciendoDatos -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> descarta los datos
+    end note
+
+    DefiniendoRoles -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> descarta los datos
+    end note
+}
+
+state ACTIVIDADES_ABIERTO_2 as "ACTIVIDADES_ABIERTO"
+
+crearActividad -[#green]-> ACTIVIDADES_ABIERTO_2
+
+@enduml
