@@ -1,0 +1,13 @@
+@startuml contextoCerrarSesion
+
+left to right direction
+skinparam linetype polyline
+
+state VISTA_AUTENTICADA
+state SESION_CERRADA
+
+[*] --> VISTA_AUTENTICADA
+
+VISTA_AUTENTICADA --> SESION_CERRADA : cerrarSesion()
+
+@enduml
