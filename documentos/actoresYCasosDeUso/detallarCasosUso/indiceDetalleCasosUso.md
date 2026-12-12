@@ -5,11 +5,11 @@
 
 | Caso de Uso | Actor Principal | Especificación Detallada |
 | :--- | :--- | :---: |
-| `iniciarSesion()` | `Usuario` | [Ver detalle](./casosDeUso/CU-01-iniciarSesion.md) |
-| `cerrarSesion()` | `Usuario` | [Ver detalle](./casosDeUso/CU-02-cerrarSesion.md) |
-| `gestionarCategorias()` | `Secretario` | [Ver detalle](./casosDeUso/CU-03-gestionarCategorias.md) |
-| `crearActividad()` | `Secretario` | [Ver detalle](./casosDeUso/CU-04-crearActividad.md) |
-| `gestionarRolesParticipacion()` | `Secretario` | [Ver detalle](./casosDeUso/CU-05-gestionarRolesParticipacion.md) |
+| `iniciarSesion()` | `Usuario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/iniciarSesion.md) |
+| `cerrarSesion()` | `Usuario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/cerrarSesion.md) |
+| `gestionarCategorias()` | `Secretario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/gestionarCategorias.md) |
+| `crearActividad()` | `Secretario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/crearActividades.md) |
+| `gestionarRolesParticipacion()` | `Secretario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/gestionarRolesParticipacion.md) |
 | `asignarOrganizador()` | `Secretario` | [Ver detalle](./casosDeUso/CU-06-asignarOrganizador.md) |
 | `consultarActividades()` | `Secretario` | [Ver detalle](./casosDeUso/CU-07-consultarActividades.md) |
 | `consultarActividadesAsignadas()` | `Organizador` | [Ver detalle](./casosDeUso/CU-08-consultarActividadesAsignadas.md) |
