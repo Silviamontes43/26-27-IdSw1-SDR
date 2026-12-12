@@ -1,0 +1,80 @@
+@startuml gestionarRolesParticipacion
+
+skinparam linetype polyline
+
+ACTIVIDAD_ABIERTA -[#green]-> gestionarRolesParticipacion
+note on link
+<b>Secretario</b> solicita gestionar roles de participación
+end note
+
+state gestionarRolesParticipacion as "gestionarRolesParticipacion()" {
+
+    state " " as EditandoRol
+    state cOperacion <<choice>>
+    state cValidacion <<choice>>
+    state cDependencias <<choice>>
+
+    [*] -[#green]-> cOperacion
+    note on link
+    <b>Secretario</b> selecciona operación
+    end note
+
+    cOperacion -[#green]-> EditandoRol
+    note on link
+    [añadir o modificar rol]
+    <b>Sistema</b> solicita datos del rol
+    end note
+
+    EditandoRol -[#green]-> cValidacion
+    note on link
+    <b>Secretario</b> introduce nombre, créditos ECTS y requisitos
+    end note
+
+    cValidacion -[#red]-> EditandoRol
+    note on link
+    [nombre duplicado en la actividad o créditos <= 0]
+    <b>Sistema</b> muestra error de validación
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> guarda el rol y actualiza la actividad
+    end note
+
+    EditandoRol -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> descarta los cambios
+    end note
+
+    cOperacion -[#green]-> cDependencias
+    note on link
+    [eliminar rol]
+    <b>Sistema</b> comprueba alumnos asignados y total de roles
+    end note
+
+    cDependencias -[#red]-> [*]
+    note on link
+    [tiene alumnos asignados o es el único rol]
+    <b>Sistema</b> bloquea eliminación e informa del motivo
+    end note
+
+    cDependencias -[#green]-> [*]
+    note on link
+    [0 alumnos asignados, >1 rol y confirmado]
+    <b>Sistema</b> elimina el rol de la actividad
+    end note
+
+    cDependencias -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela confirmación
+    <b>Sistema</b> mantiene el rol
+    end note
+}
+
+state ACTIVIDAD_ABIERTA_2 as "ACTIVIDAD_ABIERTA"
+
+gestionarRolesParticipacion -[#green]-> ACTIVIDAD_ABIERTA_2
+
+@enduml
