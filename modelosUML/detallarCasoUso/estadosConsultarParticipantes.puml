@@ -1,0 +1,36 @@
+@startuml consultarParticipantes
+
+skinparam linetype polyline
+
+ACTIVIDAD_ASIGNADA_ABIERTA -[#green]-> consultarParticipantes
+note on link
+<b>Organizador</b> solicita consultar participantes
+end note
+
+state consultarParticipantes as "consultarParticipantes()" {
+
+    state cInscritos <<choice>>
+
+    [*] -[#green]-> cInscritos
+    note on link
+    <b>Sistema</b> consulta participaciones de la actividad
+    end note
+
+    cInscritos -[#green]-> [*]
+    note on link
+    [existen participantes inscritos]
+    <b>Sistema</b> muestra listado con alumno, rol, créditos y estado
+    end note
+
+    cInscritos -[#blue]-> [*]
+    note on link
+    [0 participantes inscritos]
+    <b>Sistema</b> informa que la actividad no tiene inscritos
+    end note
+}
+
+state ACTIVIDAD_ASIGNADA_ABIERTA_2 as "ACTIVIDAD_ASIGNADA_ABIERTA"
+
+consultarParticipantes -[#green]-> ACTIVIDAD_ASIGNADA_ABIERTA_2
+
+@enduml
