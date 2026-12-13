@@ -1,0 +1,55 @@
+@startuml consultarActividades
+
+skinparam linetype polyline
+
+INICIO_ABIERTO -[#green]-> consultarActividades
+note on link
+<b>Secretario</b> solicita consultar actividades
+end note
+
+state consultarActividades as "consultarActividades()" {
+
+    state " " as ListadoCargado
+    state cResultados <<choice>>
+    state cAccion <<choice>>
+
+    [*] -[#green]-> cResultados
+    note on link
+    <b>Sistema</b> recupera actividades del catálogo
+    end note
+
+    cResultados -[#blue]-> ListadoCargado
+    note on link
+    [0 actividades registradas]
+    <b>Sistema</b> informa que no existen actividades
+    end note
+
+    cResultados -[#green]-> ListadoCargado
+    note on link
+    [actividades encontradas]
+    <b>Sistema</b> presenta listado de actividades
+    end note
+
+    ListadoCargado -[#green]-> cAccion
+    note on link
+    <b>Secretario</b> aplica filtros o selecciona actividad
+    end note
+
+    cAccion -[#green]-> ListadoCargado
+    note on link
+    [aplicar filtro]
+    <b>Sistema</b> filtra y actualiza listado
+    end note
+
+    cAccion -[#green]-> [*]
+    note on link
+    [finalizar consulta / abrir detalle]
+    <b>Sistema</b> consolida vista seleccionada
+    end note
+}
+
+state ACTIVIDADES_ABIERTO
+
+consultarActividades -[#green]-> ACTIVIDADES_ABIERTO
+
+@enduml
