@@ -1,0 +1,61 @@
+@startuml asignarOrganizador
+
+skinparam linetype polyline
+
+ACTIVIDAD_ABIERTA -[#green]-> asignarOrganizador
+note on link
+<b>Secretario</b> solicita asignar organizador
+end note
+
+state asignarOrganizador as "asignarOrganizador()" {
+
+    state " " as SeleccionandoOrganizador
+    state cDisponibles <<choice>>
+    state cValidacion <<choice>>
+
+    [*] -[#green]-> cDisponibles
+    note on link
+    <b>Sistema</b> consulta usuarios con perfil Organizador
+    end note
+
+    cDisponibles -[#red]-> [*]
+    note on link
+    [no existen organizadores disponibles]
+    <b>Sistema</b> informa de ausencia de organizadores
+    end note
+
+    cDisponibles -[#green]-> SeleccionandoOrganizador
+    note on link
+    [organizadores disponibles]
+    <b>Sistema</b> presenta listado de organizadores
+    end note
+
+    SeleccionandoOrganizador -[#green]-> cValidacion
+    note on link
+    <b>Secretario</b> selecciona organizador y confirma
+    end note
+
+    cValidacion -[#red]-> SeleccionandoOrganizador
+    note on link
+    [organizador ya asignado a la actividad]
+    <b>Sistema</b> muestra aviso de asignación duplicada
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [organizador válido no asignado]
+    <b>Sistema</b> vincula el organizador a la actividad
+    end note
+
+    SeleccionandoOrganizador -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> no realiza cambios
+    end note
+}
+
+state ACTIVIDAD_ABIERTA_2 as "ACTIVIDAD_ABIERTA"
+
+asignarOrganizador -[#green]-> ACTIVIDAD_ABIERTA_2
+
+@enduml
