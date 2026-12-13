@@ -1,0 +1,36 @@
+@startuml consultarActividadesAsignadas
+
+skinparam linetype polyline
+
+INICIO_ABIERTO -[#green]-> consultarActividadesAsignadas
+note on link
+<b>Organizador</b> solicita consultar sus actividades asignadas
+end note
+
+state consultarActividadesAsignadas as "consultarActividadesAsignadas()" {
+
+    state cAsignadas <<choice>>
+
+    [*] -[#green]-> cAsignadas
+    note on link
+    <b>Sistema</b> consulta actividades vinculadas al organizador
+    end note
+
+    cAsignadas -[#green]-> [*]
+    note on link
+    [tiene actividades asignadas]
+    <b>Sistema</b> presenta listado con estado y número de inscritos
+    end note
+
+    cAsignadas -[#blue]-> [*]
+    note on link
+    [0 actividades asignadas]
+    <b>Sistema</b> informa que no tiene actividades asignadas
+    end note
+}
+
+state ACTIVIDADES_ASIGNADAS_ABIERTO
+
+consultarActividadesAsignadas -[#green]-> ACTIVIDADES_ASIGNADAS_ABIERTO
+
+@enduml
