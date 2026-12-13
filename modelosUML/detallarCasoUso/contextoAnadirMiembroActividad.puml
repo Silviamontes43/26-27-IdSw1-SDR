@@ -1,0 +1,12 @@
+@startuml contextoAnadirMiembroActividad
+
+left to right direction
+skinparam linetype polyline
+
+state ACTIVIDAD_ASIGNADA_ABIERTA
+
+[*] --> ACTIVIDAD_ASIGNADA_ABIERTA
+
+ACTIVIDAD_ASIGNADA_ABIERTA --> ACTIVIDAD_ASIGNADA_ABIERTA : anadirMiembroActividad()
+
+@enduml
