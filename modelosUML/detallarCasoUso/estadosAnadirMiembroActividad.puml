@@ -1,0 +1,54 @@
+@startuml anadirMiembroActividad
+
+skinparam linetype polyline
+
+ACTIVIDAD_ASIGNADA_ABIERTA -[#green]-> anadirMiembroActividad
+note on link
+<b>Organizador</b> solicita añadir miembro a la actividad
+end note
+
+state anadirMiembroActividad as "anadirMiembroActividad()" {
+
+    state " " as SeleccionandoAlumnoYRol
+    state cValidacion <<choice>>
+
+    [*] -[#green]-> SeleccionandoAlumnoYRol
+    note on link
+    <b>Sistema</b> solicita datos del alumno y rol de participación
+    end note
+
+    SeleccionandoAlumnoYRol -[#green]-> cValidacion
+    note on link
+    <b>Organizador</b> selecciona alumno y rol y confirma
+    end note
+
+    cValidacion -[#red]-> SeleccionandoAlumnoYRol
+    note on link
+    [alumno no encontrado o sin perfil Alumno]
+    <b>Sistema</b> muestra error de búsqueda
+    end note
+
+    cValidacion -[#red]-> SeleccionandoAlumnoYRol
+    note on link
+    [alumno ya inscrito en la actividad]
+    <b>Sistema</b> bloquea inscripción duplicada
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [alumno válido y no inscrito]
+    <b>Sistema</b> registra participación con estado pendiente
+    end note
+
+    SeleccionandoAlumnoYRol -[#blue]-> [*]
+    note on link
+    <b>Organizador</b> cancela
+    <b>Sistema</b> descarta la operación
+    end note
+}
+
+state ACTIVIDAD_ASIGNADA_ABIERTA_2 as "ACTIVIDAD_ASIGNADA_ABIERTA"
+
+anadirMiembroActividad -[#green]-> ACTIVIDAD_ASIGNADA_ABIERTA_2
+
+@enduml
