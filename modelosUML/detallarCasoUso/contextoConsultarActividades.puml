@@ -1,0 +1,14 @@
+@startuml contextoConsultarActividades
+
+left to right direction
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state ACTIVIDADES_ABIERTO
+
+[*] --> INICIO_ABIERTO
+
+INICIO_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()
+ACTIVIDADES_ABIERTO --> ACTIVIDADES_ABIERTO : consultarActividades()
+
+@enduml
