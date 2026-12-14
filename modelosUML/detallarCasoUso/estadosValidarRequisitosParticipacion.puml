@@ -1,0 +1,49 @@
+@startuml validarRequisitosParticipacion
+
+skinparam linetype polyline
+
+ACTIVIDAD_ASIGNADA_ABIERTA -[#green]-> validarRequisitosParticipacion
+note on link
+<b>Organizador</b> solicita validar requisitos de participación
+end note
+
+state validarRequisitosParticipacion as "validarRequisitosParticipacion()" {
+
+    state " " as EvaluandoParticipantes
+    state cEstadoActividad <<choice>>
+
+    [*] -[#green]-> cEstadoActividad
+    note on link
+    <b>Sistema</b> verifica estado de la actividad
+    end note
+
+    cEstadoActividad -[#red]-> [*]
+    note on link
+    [actividad en estado cerrada]
+    <b>Sistema</b> bloquea evaluación e informa del cierre
+    end note
+
+    cEstadoActividad -[#green]-> EvaluandoParticipantes
+    note on link
+    [actividad en estado abierta]
+    <b>Sistema</b> presenta participantes y requisitos de su rol
+    end note
+
+    EvaluandoParticipantes -[#green]-> [*]
+    note on link
+    <b>Organizador</b> marca apto / no apto y confirma
+    <b>Sistema</b> actualiza estado de aptitud de los alumnos
+    end note
+
+    EvaluandoParticipantes -[#blue]-> [*]
+    note on link
+    <b>Organizador</b> cancela
+    <b>Sistema</b> descarta los cambios
+    end note
+}
+
+state ACTIVIDAD_ASIGNADA_ABIERTA_2 as "ACTIVIDAD_ASIGNADA_ABIERTA"
+
+validarRequisitosParticipacion -[#green]-> ACTIVIDAD_ASIGNADA_ABIERTA_2
+
+@enduml
