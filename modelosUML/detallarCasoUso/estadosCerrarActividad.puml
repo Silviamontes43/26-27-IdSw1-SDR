@@ -1,0 +1,49 @@
+@startuml cerrarActividad
+
+skinparam linetype polyline
+
+ACTIVIDAD_ABIERTA -[#green]-> cerrarActividad
+note on link
+<b>Secretario</b> solicita cerrar actividad
+end note
+
+state cerrarActividad as "cerrarActividad()" {
+
+    state " " as EsperandoConfirmacion
+    state cPendientes <<choice>>
+
+    [*] -[#green]-> cPendientes
+    note on link
+    <b>Sistema</b> comprueba si existen participantes pendientes
+    end note
+
+    cPendientes -[#red]-> [*]
+    note on link
+    [existen participantes en estado pendiente]
+    <b>Sistema</b> bloquea cierre e informa de alumnos sin evaluar
+    end note
+
+    cPendientes -[#green]-> EsperandoConfirmacion
+    note on link
+    [0 participantes pendientes]
+    <b>Sistema</b> presenta resumen de aptos/no aptos y pide confirmación
+    end note
+
+    EsperandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Secretario</b> confirma cierre
+    <b>Sistema</b> cierra actividad, consolida créditos y habilita diplomas
+    end note
+
+    EsperandoConfirmacion -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> mantiene la actividad abierta
+    end note
+}
+
+state ACTIVIDAD_CERRADA
+
+cerrarActividad -[#green]-> ACTIVIDAD_CERRADA
+
+@enduml
