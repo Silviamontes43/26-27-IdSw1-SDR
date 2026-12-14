@@ -1,0 +1,12 @@
+@startuml contextoValidarRequisitosParticipacion
+
+left to right direction
+skinparam linetype polyline
+
+state ACTIVIDAD_ASIGNADA_ABIERTA
+
+[*] --> ACTIVIDAD_ASIGNADA_ABIERTA
+
+ACTIVIDAD_ASIGNADA_ABIERTA --> ACTIVIDAD_ASIGNADA_ABIERTA : validarRequisitosParticipacion()
+
+@enduml
