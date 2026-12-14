@@ -1,0 +1,36 @@
+@startuml consultarHistorialExtracurricular
+
+skinparam linetype polyline
+
+INICIO_ABIERTO -[#green]-> consultarHistorialExtracurricular
+note on link
+<b>Alumno</b> solicita consultar su historial extracurricular
+end note
+
+state consultarHistorialExtracurricular as "consultarHistorialExtracurricular()" {
+
+    state cHistorial <<choice>>
+
+    [*] -[#green]-> cHistorial
+    note on link
+    <b>Sistema</b> recupera participaciones del alumno
+    end note
+
+    cHistorial -[#green]-> [*]
+    note on link
+    [existen participaciones]
+    <b>Sistema</b> calcula créditos con topes por categoría y muestra historial
+    end note
+
+    cHistorial -[#blue]-> [*]
+    note on link
+    [0 participaciones]
+    <b>Sistema</b> muestra balance a 0.0 créditos e informa historial vacío
+    end note
+}
+
+state HISTORIAL_ABIERTO
+
+consultarHistorialExtracurricular -[#green]-> HISTORIAL_ABIERTO
+
+@enduml
