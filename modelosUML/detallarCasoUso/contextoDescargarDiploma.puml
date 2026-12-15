@@ -1,0 +1,12 @@
+@startuml contextoDescargarDiploma
+
+left to right direction
+skinparam linetype polyline
+
+state HISTORIAL_ABIERTO
+
+[*] --> HISTORIAL_ABIERTO
+
+HISTORIAL_ABIERTO --> HISTORIAL_ABIERTO : descargarDiploma()
+
+@enduml
