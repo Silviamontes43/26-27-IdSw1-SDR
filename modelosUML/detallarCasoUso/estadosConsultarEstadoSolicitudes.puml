@@ -1,0 +1,36 @@
+@startuml consultarEstadoSolicitudes
+
+skinparam linetype polyline
+
+INICIO_ABIERTO -[#green]-> consultarEstadoSolicitudes
+note on link
+<b>Alumno</b> solicita consultar estado de sus solicitudes
+end note
+
+state consultarEstadoSolicitudes as "consultarEstadoSolicitudes()" {
+
+    state cSolicitudes <<choice>>
+
+    [*] -[#green]-> cSolicitudes
+    note on link
+    <b>Sistema</b> recupera solicitudes del alumno
+    end note
+
+    cSolicitudes -[#green]-> [*]
+    note on link
+    [existen solicitudes]
+    <b>Sistema</b> muestra tipo, fecha, estado y resolución
+    end note
+
+    cSolicitudes -[#blue]-> [*]
+    note on link
+    [0 solicitudes registradas]
+    <b>Sistema</b> informa que no hay solicitudes presentadas
+    end note
+}
+
+state SOLICITUDES_ABIERTO
+
+consultarEstadoSolicitudes -[#green]-> SOLICITUDES_ABIERTO
+
+@enduml
