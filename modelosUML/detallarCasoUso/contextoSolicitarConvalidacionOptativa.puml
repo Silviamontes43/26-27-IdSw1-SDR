@@ -1,0 +1,14 @@
+@startuml contextoSolicitarConvalidacionOptativa
+
+left to right direction
+skinparam linetype polyline
+
+state HISTORIAL_ABIERTO
+state SOLICITUDES_ABIERTO
+
+[*] --> HISTORIAL_ABIERTO
+
+HISTORIAL_ABIERTO --> SOLICITUDES_ABIERTO : solicitarConvalidacionOptativa() [registrada]
+HISTORIAL_ABIERTO --> HISTORIAL_ABIERTO : solicitarConvalidacionOptativa() [bloqueada / cancelada]
+
+@enduml
