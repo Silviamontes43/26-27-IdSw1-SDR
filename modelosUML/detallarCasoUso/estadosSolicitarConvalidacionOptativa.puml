@@ -1,0 +1,51 @@
+@startuml solicitarConvalidacionOptativa
+
+skinparam linetype polyline
+
+HISTORIAL_ABIERTO -[#green]-> solicitarConvalidacionOptativa
+note on link
+<b>Alumno</b> solicita convalidación de optativa (6.0 ECTS)
+end note
+
+state solicitarConvalidacionOptativa as "solicitarConvalidacionOptativa()" {
+
+    state " " as ConfirmandoCanje
+    state cSaldo <<choice>>
+
+    [*] -[#green]-> cSaldo
+    note on link
+    <b>Sistema</b> calcula saldo validable disponible aplicando topes
+    end note
+
+    cSaldo -[#red]-> [*]
+    note on link
+    [saldo validable disponible menor de 6.0 ECTS]
+    <b>Sistema</b> bloquea solicitud e indica créditos faltantes
+    end note
+
+    cSaldo -[#green]-> ConfirmandoCanje
+    note on link
+    [saldo validable disponible igual o mayor de 6.0 ECTS]
+    <b>Sistema</b> muestra desglose de canje (6.0 ECTS) y pide confirmación
+    end note
+
+    ConfirmandoCanje -[#green]-> [*]
+    note on link
+    <b>Alumno</b> confirma
+    <b>Sistema</b> crea solicitud PENDIENTE y reserva 6.0 ECTS
+    end note
+
+    ConfirmandoCanje -[#blue]-> [*]
+    note on link
+    <b>Alumno</b> cancela
+    <b>Sistema</b> descarta la petición
+    end note
+}
+
+state SOLICITUDES_ABIERTO
+state HISTORIAL_ABIERTO_2 as "HISTORIAL_ABIERTO"
+
+solicitarConvalidacionOptativa -[#green]-> SOLICITUDES_ABIERTO : [registrada]
+solicitarConvalidacionOptativa -[#red]-> HISTORIAL_ABIERTO_2 : [bloqueada / cancelada]
+
+@enduml
