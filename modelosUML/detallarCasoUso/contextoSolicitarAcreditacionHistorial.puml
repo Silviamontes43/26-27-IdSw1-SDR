@@ -1,0 +1,14 @@
+@startuml contextoSolicitarAcreditacionHistorial
+
+left to right direction
+skinparam linetype polyline
+
+state HISTORIAL_ABIERTO
+state SOLICITUDES_ABIERTO
+
+[*] --> HISTORIAL_ABIERTO
+
+HISTORIAL_ABIERTO --> SOLICITUDES_ABIERTO : solicitarAcreditacionHistorial() [registrada]
+HISTORIAL_ABIERTO --> HISTORIAL_ABIERTO : solicitarAcreditacionHistorial() [bloqueada / cancelada]
+
+@enduml
