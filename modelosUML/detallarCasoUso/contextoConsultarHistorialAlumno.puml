@@ -1,0 +1,13 @@
+@startuml contextoConsultarHistorialAlumno
+
+left to right direction
+skinparam linetype polyline
+
+state SOLICITUDES_GESTION_ABIERTO
+state HISTORIAL_ALUMNO_ABIERTO
+
+[*] --> SOLICITUDES_GESTION_ABIERTO
+
+SOLICITUDES_GESTION_ABIERTO --> HISTORIAL_ALUMNO_ABIERTO : consultarHistorialAlumno()
+
+@enduml
