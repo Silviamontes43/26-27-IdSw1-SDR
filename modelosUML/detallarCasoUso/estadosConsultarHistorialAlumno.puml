@@ -1,0 +1,42 @@
+@startuml consultarHistorialAlumno
+
+skinparam linetype polyline
+
+SOLICITUDES_GESTION_ABIERTO -[#green]-> consultarHistorialAlumno
+note on link
+<b>Secretario</b> solicita consultar historial de un alumno
+end note
+
+state consultarHistorialAlumno as "consultarHistorialAlumno()" {
+
+    state " " as BuscandoAlumno
+    state cEncontrado <<choice>>
+
+    [*] -[#green]-> BuscandoAlumno
+    note on link
+    <b>Sistema</b> solicita identificador del alumno (o recibe alumno de solicitud)
+    end note
+
+    BuscandoAlumno -[#green]-> cEncontrado
+    note on link
+    <b>Secretario</b> selecciona o busca alumno
+    end note
+
+    cEncontrado -[#red]-> BuscandoAlumno
+    note on link
+    [alumno no encontrado]
+    <b>Sistema</b> informa que no existen coincidencias
+    end note
+
+    cEncontrado -[#green]-> [*]
+    note on link
+    [alumno localizado]
+    <b>Sistema</b> calcula balance de créditos y muestra expediente completo
+    end note
+}
+
+state HISTORIAL_ALUMNO_ABIERTO
+
+consultarHistorialAlumno -[#green]-> HISTORIAL_ALUMNO_ABIERTO
+
+@enduml
