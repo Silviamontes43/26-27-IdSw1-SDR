@@ -1,0 +1,13 @@
+@startuml contextoConsultarEstadoSolicitudes
+
+left to right direction
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state SOLICITUDES_ABIERTO
+
+[*] --> INICIO_ABIERTO
+
+INICIO_ABIERTO --> SOLICITUDES_ABIERTO : consultarEstadoSolicitudes()
+
+@enduml
