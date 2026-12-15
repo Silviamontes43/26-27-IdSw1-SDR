@@ -1,0 +1,36 @@
+@startuml consultarSolicitudes
+
+skinparam linetype polyline
+
+INICIO_ABIERTO -[#green]-> consultarSolicitudes
+note on link
+<b>Secretario</b> solicita consultar bandeja de solicitudes
+end note
+
+state consultarSolicitudes as "consultarSolicitudes()" {
+
+    state cBandeja <<choice>>
+
+    [*] -[#green]-> cBandeja
+    note on link
+    <b>Sistema</b> consulta solicitudes (por defecto PENDIENTES)
+    end note
+
+    cBandeja -[#green]-> [*]
+    note on link
+    [existen solicitudes]
+    <b>Sistema</b> presenta listado con alumno, tipo, fecha y estado
+    end note
+
+    cBandeja -[#blue]-> [*]
+    note on link
+    [0 solicitudes coincidentes]
+    <b>Sistema</b> informa que la bandeja está vacía
+    end note
+}
+
+state SOLICITUDES_GESTION_ABIERTO
+
+consultarSolicitudes -[#green]-> SOLICITUDES_GESTION_ABIERTO
+
+@enduml
