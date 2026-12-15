@@ -1,0 +1,51 @@
+@startuml solicitarAcreditacionHistorial
+
+skinparam linetype polyline
+
+HISTORIAL_ABIERTO -[#green]-> solicitarAcreditacionHistorial
+note on link
+<b>Alumno</b> solicita acreditación de historial
+end note
+
+state solicitarAcreditacionHistorial as "solicitarAcreditacionHistorial()" {
+
+    state " " as ConfirmandoEnvio
+    state cRequisitos <<choice>>
+
+    [*] -[#green]-> cRequisitos
+    note on link
+    <b>Sistema</b> comprueba créditos mayores a 0 y ausencia de solicitud pendiente
+    end note
+
+    cRequisitos -[#red]-> [*]
+    note on link
+    [0 ECTS acumulados o solicitud pendiente existente]
+    <b>Sistema</b> bloquea petición e informa del motivo
+    end note
+
+    cRequisitos -[#green]-> ConfirmandoEnvio
+    note on link
+    [más de 0 ECTS y sin solicitud pendiente]
+    <b>Sistema</b> muestra resumen y pide confirmación
+    end note
+
+    ConfirmandoEnvio -[#green]-> [*]
+    note on link
+    <b>Alumno</b> confirma
+    <b>Sistema</b> registra solicitud en estado PENDIENTE
+    end note
+
+    ConfirmandoEnvio -[#blue]-> [*]
+    note on link
+    <b>Alumno</b> cancela
+    <b>Sistema</b> descarta la petición
+    end note
+}
+
+state SOLICITUDES_ABIERTO
+state HISTORIAL_ABIERTO_2 as "HISTORIAL_ABIERTO"
+
+solicitarAcreditacionHistorial -[#green]-> SOLICITUDES_ABIERTO : [registrada]
+solicitarAcreditacionHistorial -[#red]-> HISTORIAL_ABIERTO_2 : [bloqueada / cancelada]
+
+@enduml
