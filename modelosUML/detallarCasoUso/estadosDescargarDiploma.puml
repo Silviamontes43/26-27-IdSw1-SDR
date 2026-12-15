@@ -1,0 +1,36 @@
+@startuml descargarDiploma
+
+skinparam linetype polyline
+
+HISTORIAL_ABIERTO -[#green]-> descargarDiploma
+note on link
+<b>Alumno</b> solicita descargar diploma de una actividad
+end note
+
+state descargarDiploma as "descargarDiploma()" {
+
+    state cElegible <<choice>>
+
+    [*] -[#green]-> cElegible
+    note on link
+    <b>Sistema</b> verifica estado cerrada y calificación apto
+    end note
+
+    cElegible -[#red]-> [*]
+    note on link
+    [actividad abierta o estado != apto]
+    <b>Sistema</b> bloquea descarga e informa del motivo
+    end note
+
+    cElegible -[#green]-> [*]
+    note on link
+    [actividad cerrada y estado == apto]
+    <b>Sistema</b> genera y entrega diploma PDF con código de verificación
+    end note
+}
+
+state HISTORIAL_ABIERTO_2 as "HISTORIAL_ABIERTO"
+
+descargarDiploma -[#green]-> HISTORIAL_ABIERTO_2
+
+@enduml
