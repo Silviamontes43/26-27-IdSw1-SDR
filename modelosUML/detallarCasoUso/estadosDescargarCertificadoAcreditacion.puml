@@ -1,0 +1,36 @@
+@startuml descargarCertificadoAcreditacion
+
+skinparam linetype polyline
+
+SOLICITUDES_ABIERTO -[#green]-> descargarCertificadoAcreditacion
+note on link
+<b>Alumno</b> solicita descargar certificado de acreditación
+end note
+
+state descargarCertificadoAcreditacion as "descargarCertificadoAcreditacion()" {
+
+    state cAprobada <<choice>>
+
+    [*] -[#green]-> cAprobada
+    note on link
+    <b>Sistema</b> verifica tipo ACREDITACION_HISTORIAL y estado ACEPTADA
+    end note
+
+    cAprobada -[#red]-> [*]
+    note on link
+    [estado != ACEPTADA]
+    <b>Sistema</b> bloquea descarga e informa estado del trámite
+    end note
+
+    cAprobada -[#green]-> [*]
+    note on link
+    [estado == ACEPTADA]
+    <b>Sistema</b> genera y entrega certificado PDF con código de verificación
+    end note
+}
+
+state SOLICITUDES_ABIERTO_2 as "SOLICITUDES_ABIERTO"
+
+descargarCertificadoAcreditacion -[#green]-> SOLICITUDES_ABIERTO_2
+
+@enduml
