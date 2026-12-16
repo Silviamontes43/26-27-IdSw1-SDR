@@ -1,0 +1,49 @@
+@startuml asignarRolParticipacion
+
+skinparam linetype polyline
+
+ACTIVIDAD_ASIGNADA_ABIERTA -[#green]-> asignarRolParticipacion
+note on link
+<b>Organizador</b> solicita cambiar rol de un participante
+end note
+
+state asignarRolParticipacion as "asignarRolParticipacion()" {
+
+    state " " as SeleccionandoRol
+    state cEstado <<choice>>
+
+    [*] -[#green]-> cEstado
+    note on link
+    <b>Sistema</b> verifica estado de la actividad
+    end note
+
+    cEstado -[#red]-> [*]
+    note on link
+    [actividad en estado cerrada]
+    <b>Sistema</b> bloquea modificación de rol
+    end note
+
+    cEstado -[#green]-> SeleccionandoRol
+    note on link
+    [actividad en estado abierta]
+    <b>Sistema</b> presenta roles disponibles en la actividad
+    end note
+
+    SeleccionandoRol -[#green]-> [*]
+    note on link
+    <b>Organizador</b> selecciona nuevo rol y confirma
+    <b>Sistema</b> actualiza rol y recalcula créditos ECTS
+    end note
+
+    SeleccionandoRol -[#blue]-> [*]
+    note on link
+    <b>Organizador</b> cancela
+    <b>Sistema</b> mantiene rol anterior
+    end note
+}
+
+state ACTIVIDAD_ASIGNADA_ABIERTA_2 as "ACTIVIDAD_ASIGNADA_ABIERTA"
+
+asignarRolParticipacion -[#green]-> ACTIVIDAD_ASIGNADA_ABIERTA_2
+
+@enduml
