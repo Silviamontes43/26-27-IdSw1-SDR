@@ -1,0 +1,49 @@
+@startuml editarOEliminarMiembro
+
+skinparam linetype polyline
+
+ACTIVIDAD_ASIGNADA_ABIERTA -[#green]-> editarOEliminarMiembro
+note on link
+<b>Organizador</b> solicita editar o eliminar miembro
+end note
+
+state editarOEliminarMiembro as "editarOEliminarMiembro()" {
+
+    state " " as ProcesandoCambio
+    state cEstado <<choice>>
+
+    [*] -[#green]-> cEstado
+    note on link
+    <b>Sistema</b> verifica estado de la actividad
+    end note
+
+    cEstado -[#red]-> [*]
+    note on link
+    [actividad en estado cerrada]
+    <b>Sistema</b> bloquea modificación o baja
+    end note
+
+    cEstado -[#green]-> ProcesandoCambio
+    note on link
+    [actividad en estado abierta]
+    <b>Sistema</b> solicita datos editados o confirmación de baja
+    end note
+
+    ProcesandoCambio -[#green]-> [*]
+    note on link
+    <b>Organizador</b> confirma edición o baja
+    <b>Sistema</b> actualiza o elimina participación
+    end note
+
+    ProcesandoCambio -[#blue]-> [*]
+    note on link
+    <b>Organizador</b> cancela
+    <b>Sistema</b> mantiene inscripción sin cambios
+    end note
+}
+
+state ACTIVIDAD_ASIGNADA_ABIERTA_2 as "ACTIVIDAD_ASIGNADA_ABIERTA"
+
+editarOEliminarMiembro -[#green]-> ACTIVIDAD_ASIGNADA_ABIERTA_2
+
+@enduml
