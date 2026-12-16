@@ -1,0 +1,74 @@
+@startuml resolverSolicitud
+
+skinparam linetype polyline
+
+SOLICITUDES_GESTION_ABIERTO -[#green]-> resolverSolicitud
+note on link
+<b>Secretario</b> solicita resolver una solicitud
+end note
+
+state resolverSolicitud as "resolverSolicitud()" {
+
+    state " " as ResolviendoTramite
+    state cPendiente <<choice>>
+    state cDecision <<choice>>
+    state cMotivo <<choice>>
+
+    [*] -[#green]-> cPendiente
+    note on link
+    <b>Sistema</b> comprueba que la solicitud esté PENDIENTE
+    end note
+
+    cPendiente -[#red]-> [*]
+    note on link
+    [solicitud ya resuelta]
+    <b>Sistema</b> bloquea modificación e informa estado definitivo
+    end note
+
+    cPendiente -[#green]-> ResolviendoTramite
+    note on link
+    [solicitud en estado PENDIENTE]
+    <b>Sistema</b> presenta datos del trámite y saldo del alumno
+    end note
+
+    ResolviendoTramite -[#green]-> cDecision
+    note on link
+    <b>Secretario</b> emite dictamen y confirma
+    end note
+
+    cDecision -[#green]-> [*]
+    note on link
+    [resolución == ACEPTADA]
+    <b>Sistema</b> aprueba solicitud y aplica efecto en créditos / certificado
+    end note
+
+    cDecision -[#green]-> cMotivo
+    note on link
+    [resolución == RECHAZADA]
+    <b>Sistema</b> verifica motivo obligatorio de denegación
+    end note
+
+    cMotivo -[#red]-> ResolviendoTramite
+    note on link
+    [motivo vacío]
+    <b>Sistema</b> exige indicar el motivo del rechazo
+    end note
+
+    cMotivo -[#green]-> [*]
+    note on link
+    [motivo informado]
+    <b>Sistema</b> rechaza solicitud y libera créditos reservados
+    end note
+
+    ResolviendoTramite -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> mantiene solicitud en estado PENDIENTE
+    end note
+}
+
+state SOLICITUDES_GESTION_ABIERTO_2 as "SOLICITUDES_GESTION_ABIERTO"
+
+resolverSolicitud -[#green]-> SOLICITUDES_GESTION_ABIERTO_2
+
+@enduml
