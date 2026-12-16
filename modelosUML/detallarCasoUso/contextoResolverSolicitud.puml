@@ -1,0 +1,12 @@
+@startuml contextoResolverSolicitud
+
+left to right direction
+skinparam linetype polyline
+
+state SOLICITUDES_GESTION_ABIERTO
+
+[*] --> SOLICITUDES_GESTION_ABIERTO
+
+SOLICITUDES_GESTION_ABIERTO --> SOLICITUDES_GESTION_ABIERTO : resolverSolicitud()
+
+@enduml
