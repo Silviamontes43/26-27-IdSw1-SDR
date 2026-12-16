@@ -61,7 +61,7 @@ El **Diagrama de Contexto** muestra el comportamiento de alto nivel del caso de 
 
 <div align=center>
 
-|![](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/detallarCasosUso/diagramaEstadosAsignarRolParticipacion.svg)<hr>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/detallarCasoUso/estadosAsignarRolParticipacion.puml)|
+|![](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/detallarCasosUso/estadosAsignarRolParticipacion.svg)<hr>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/detallarCasoUso/estadosAsignarRolParticipacion.puml)|
 |:-:|
 
 </div>
