@@ -1,0 +1,87 @@
+@startuml editarOEliminarActividad
+
+skinparam linetype polyline
+
+ACTIVIDAD_ABIERTA -[#green]-> editarOEliminarActividad
+note on link
+<b>Secretario</b> solicita editar o eliminar actividad abierta
+end note
+
+state editarOEliminarActividad as "editarOEliminarActividad()" {
+
+    state " " as EditandoDatos
+    state " " as ConfirmandoBorrado
+    state cOperacion <<choice>>
+    state cValidacion <<choice>>
+    state cParticipantes <<choice>>
+
+    [*] -[#green]-> cOperacion
+    note on link
+    <b>Secretario</b> elige acción
+    end note
+
+    cOperacion -[#green]-> EditandoDatos
+    note on link
+    [editar actividad]
+    <b>Sistema</b> carga datos actuales
+    end note
+
+    EditandoDatos -[#green]-> cValidacion
+    note on link
+    <b>Secretario</b> modifica campos y confirma
+    end note
+
+    cValidacion -[#red]-> EditandoDatos
+    note on link
+    [campos obligatorios incompletos]
+    <b>Sistema</b> muestra error de validación
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> actualiza actividad en catálogo
+    end note
+
+    EditandoDatos -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela edición
+    end note
+
+    cOperacion -[#green]-> cParticipantes
+    note on link
+    [eliminar actividad]
+    <b>Sistema</b> comprueba participaciones asociadas
+    end note
+
+    cParticipantes -[#red]-> [*]
+    note on link
+    [tiene 1 o más participantes inscritos]
+    <b>Sistema</b> bloquea eliminación por integridad
+    end note
+
+    cParticipantes -[#green]-> ConfirmandoBorrado
+    note on link
+    [0 participantes inscritos]
+    <b>Sistema</b> solicita confirmación definitiva
+    end note
+
+    ConfirmandoBorrado -[#green]-> [*]
+    note on link
+    <b>Secretario</b> confirma eliminación
+    <b>Sistema</b> elimina actividad del catálogo
+    end note
+
+    ConfirmandoBorrado -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela eliminación
+    end note
+}
+
+state ACTIVIDAD_ABIERTA_2 as "ACTIVIDAD_ABIERTA"
+state ACTIVIDADES_ABIERTO
+
+editarOEliminarActividad -[#green]-> ACTIVIDAD_ABIERTA_2 : [editada / bloqueada / cancelada]
+editarOEliminarActividad -[#green]-> ACTIVIDADES_ABIERTO : [eliminada]
+
+@enduml
