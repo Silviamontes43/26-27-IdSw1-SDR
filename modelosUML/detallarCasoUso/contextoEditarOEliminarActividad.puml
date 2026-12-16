@@ -1,0 +1,14 @@
+@startuml contextoEditarOEliminarActividad
+
+left to right direction
+skinparam linetype polyline
+
+state ACTIVIDAD_ABIERTA
+state ACTIVIDADES_ABIERTO
+
+[*] --> ACTIVIDAD_ABIERTA
+
+ACTIVIDAD_ABIERTA --> ACTIVIDAD_ABIERTA : editarOEliminarActividad() [editar / bloqueado / cancelar]
+ACTIVIDAD_ABIERTA --> ACTIVIDADES_ABIERTO : editarOEliminarActividad() [eliminada]
+
+@enduml
