@@ -72,7 +72,7 @@ El siguiente diagrama modela la lógica interna completa del caso de uso, difere
 
 <div align=center>
 
-|![](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/detallarCasosUso/diagramaEstadosResolverSolicitud.svg)<hr>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/detallarCasoUso/estadosResolverSolicitud.puml)|
+|![](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/detallarCasosUso/estadosResolverSolicitud.svg)<hr>[Código fuente](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/detallarCasoUso/estadosResolverSolicitud.puml)|
 |:-:|
 
 </div>
