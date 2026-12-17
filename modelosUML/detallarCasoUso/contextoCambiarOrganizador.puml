@@ -1,0 +1,48 @@
+@startuml cambiarOrganizador
+
+skinparam linetype polyline
+
+ACTIVIDAD_ABIERTA -[#green]-> cambiarOrganizador
+note on link
+<b>Secretario</b> solicita cambiar organizador
+end note
+
+state cambiarOrganizador as "cambiarOrganizador()" {
+
+    state " " as SeleccionandoNuevoOrganizador
+    state cValidacion <<choice>>
+
+    [*] -[#green]-> SeleccionandoNuevoOrganizador
+    note on link
+    <b>Sistema</b> muestra organizador actual y organizadores disponibles
+    end note
+
+    SeleccionandoNuevoOrganizador -[#green]-> cValidacion
+    note on link
+    <b>Secretario</b> selecciona nuevo organizador y confirma
+    end note
+
+    cValidacion -[#red]-> SeleccionandoNuevoOrganizador
+    note on link
+    [mismo organizador que el actual]
+    <b>Sistema</b> informa que ya es el responsable asignado
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [nuevo organizador válido]
+    <b>Sistema</b> transfiere gestión manteniendo participaciones
+    end note
+
+    SeleccionandoNuevoOrganizador -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> mantiene organizador actual
+    end note
+}
+
+state ACTIVIDAD_ABIERTA_2 as "ACTIVIDAD_ABIERTA"
+
+cambiarOrganizador -[#green]-> ACTIVIDAD_ABIERTA_2
+
+@enduml
