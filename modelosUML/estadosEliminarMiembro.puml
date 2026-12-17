@@ -1,0 +1,49 @@
+@startuml eliminarMiembro
+
+skinparam linetype polyline
+
+ACTIVIDAD_ASIGNADA_ABIERTA -[#green]-> eliminarMiembro
+note on link
+<b>Organizador</b> solicita eliminar miembro de la actividad
+end note
+
+state eliminarMiembro as "eliminarMiembro()" {
+
+    state " " as ConfirmandoBaja
+    state cEstado <<choice>>
+
+    [*] -[#green]-> cEstado
+    note on link
+    <b>Sistema</b> verifica estado de la actividad
+    end note
+
+    cEstado -[#red]-> [*]
+    note on link
+    [actividad en estado cerrada]
+    <b>Sistema</b> bloquea baja del participante
+    end note
+
+    cEstado -[#green]-> ConfirmandoBaja
+    note on link
+    [actividad en estado abierta]
+    <b>Sistema</b> solicita confirmación definitiva de baja
+    end note
+
+    ConfirmandoBaja -[#green]-> [*]
+    note on link
+    <b>Organizador</b> confirma baja
+    <b>Sistema</b> elimina registro de participación
+    end note
+
+    ConfirmandoBaja -[#blue]-> [*]
+    note on link
+    <b>Organizador</b> cancela
+    <b>Sistema</b> mantiene la inscripción del alumno
+    end note
+}
+
+state ACTIVIDAD_ASIGNADA_ABIERTA_2 as "ACTIVIDAD_ASIGNADA_ABIERTA"
+
+eliminarMiembro -[#green]-> ACTIVIDAD_ASIGNADA_ABIERTA_2
+
+@enduml
