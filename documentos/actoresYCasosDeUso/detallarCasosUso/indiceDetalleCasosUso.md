@@ -33,9 +33,11 @@
 | `consultarHistorialAlumno()` | `Secretario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/consultarHistorialAlumno.md) |
 | `resolverSolicitud()` | `Secretario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/resolverSolicitud.md) |
 | `descargarCertificadoAcreditacion()` | `Alumno` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/descargarCertificadoAcreditacion.md) |
-| `editarOEliminarActividad()` | `Secretario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/editarOEliminarActividad.md) |
+| `editarActividad()` | `Secretario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/editarActividad.md) |
+| `eliminarActividad()` | `Secretario` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/eliminarActividad.md) |
 | `asignarRolParticipacion()` | `Organizador` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/asignarRolParticipacion.md) |
-| `editarOEliminarMiembro()` | `Organizador` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/editarOEliminarMiembro.md) |
+| `editarMiembro()` | `Organizador` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/editarMiembro.md) |
+| `eliminarMiembro()` | `Organizador` | [Ver detalle](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/documentos/actoresYCasosDeUso/detallarCasosUso/eliminarMiembro.md) |
 
 ---
 
