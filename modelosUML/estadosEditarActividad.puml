@@ -1,0 +1,48 @@
+@startuml editarActividad
+
+skinparam linetype polyline
+
+ACTIVIDAD_ABIERTA -[#green]-> editarActividad
+note on link
+<b>Secretario</b> solicita editar actividad abierta
+end note
+
+state editarActividad as "editarActividad()" {
+
+    state " " as EditandoDatos
+    state cValidacion <<choice>>
+
+    [*] -[#green]-> EditandoDatos
+    note on link
+    <b>Sistema</b> carga datos actuales de la actividad
+    end note
+
+    EditandoDatos -[#green]-> cValidacion
+    note on link
+    <b>Secretario</b> modifica campos y confirma
+    end note
+
+    cValidacion -[#red]-> EditandoDatos
+    note on link
+    [campos obligatorios incompletos]
+    <b>Sistema</b> muestra error de validación
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> actualiza actividad en el catálogo
+    end note
+
+    EditandoDatos -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela edición
+    <b>Sistema</b> descarta cambios
+    end note
+}
+
+state ACTIVIDAD_ABIERTA_2 as "ACTIVIDAD_ABIERTA"
+
+editarActividad -[#green]-> ACTIVIDAD_ABIERTA_2
+
+@enduml
