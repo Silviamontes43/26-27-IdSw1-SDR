@@ -1,0 +1,36 @@
+@startuml consultarPerfil
+
+skinparam linetype polyline
+
+INICIO_ABIERTO -[#green]-> consultarPerfil
+note on link
+<b>Usuario</b> solicita consultar su perfil
+end note
+
+state consultarPerfil as "consultarPerfil()" {
+
+    state cDatos <<choice>>
+
+    [*] -[#green]-> cDatos
+    note on link
+    <b>Sistema</b> recupera ficha institucional de la sesión
+    end note
+
+    cDatos -[#green]-> [*]
+    note on link
+    [datos recuperados correctamente]
+    <b>Sistema</b> muestra DNI, nombre, correo y rol exclusivo
+    end note
+
+    cDatos -[#blue]-> [*]
+    note on link
+    [directorio no disponible temporalmente]
+    <b>Sistema</b> muestra datos básicos de sesión y aviso informativo
+    end note
+}
+
+state PERFIL_ABIERTO
+
+consultarPerfil -[#green]-> PERFIL_ABIERTO
+
+@enduml
