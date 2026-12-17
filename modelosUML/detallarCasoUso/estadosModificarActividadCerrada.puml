@@ -1,0 +1,48 @@
+@startuml modificarActividadCerrada
+
+skinparam linetype polyline
+
+ACTIVIDAD_CERRADA -[#green]-> modificarActividadCerrada
+note on link
+<b>Secretario</b> solicita modificación excepcional de actividad cerrada
+end note
+
+state modificarActividadCerrada as "modificarActividadCerrada()" {
+
+    state " " as EditandoActaCerrada
+    state cValidacion <<choice>>
+
+    [*] -[#green]-> EditandoActaCerrada
+    note on link
+    <b>Sistema</b> muestra datos cerrados y exige motivo justificativo
+    end note
+
+    EditandoActaCerrada -[#green]-> cValidacion
+    note on link
+    <b>Secretario</b> introduce correcciones, motivo y confirma
+    end note
+
+    cValidacion -[#red]-> EditandoActaCerrada
+    note on link
+    [motivo vacío o datos inválidos]
+    <b>Sistema</b> bloquea cambio y exige justificación obligatoria
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [datos y justificación válidos]
+    <b>Sistema</b> aplica rectificación, recalcula ECTS y registra auditoría
+    end note
+
+    EditandoActaCerrada -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela
+    <b>Sistema</b> conserva el acta cerrada sin cambios
+    end note
+}
+
+state ACTIVIDAD_CERRADA_2 as "ACTIVIDAD_CERRADA"
+
+modificarActividadCerrada -[#green]-> ACTIVIDAD_CERRADA_2
+
+@enduml
