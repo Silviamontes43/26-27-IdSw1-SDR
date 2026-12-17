@@ -1,0 +1,13 @@
+@startuml contextoConsultarPerfil
+
+left to right direction
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state PERFIL_ABIERTO
+
+[*] --> INICIO_ABIERTO
+
+INICIO_ABIERTO --> PERFIL_ABIERTO : consultarPerfil()
+
+@enduml
