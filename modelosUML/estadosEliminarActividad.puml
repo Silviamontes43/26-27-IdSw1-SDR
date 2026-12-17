@@ -1,0 +1,51 @@
+@startuml eliminarActividad
+
+skinparam linetype polyline
+
+ACTIVIDAD_ABIERTA -[#green]-> eliminarActividad
+note on link
+<b>Secretario</b> solicita eliminar actividad abierta
+end note
+
+state eliminarActividad as "eliminarActividad()" {
+
+    state " " as ConfirmandoBorrado
+    state cParticipantes <<choice>>
+
+    [*] -[#green]-> cParticipantes
+    note on link
+    <b>Sistema</b> comprueba participaciones asociadas
+    end note
+
+    cParticipantes -[#red]-> [*]
+    note on link
+    [tiene 1 o más participantes inscritos]
+    <b>Sistema</b> bloquea eliminación por integridad
+    end note
+
+    cParticipantes -[#green]-> ConfirmandoBorrado
+    note on link
+    [0 participantes inscritos]
+    <b>Sistema</b> solicita confirmación definitiva
+    end note
+
+    ConfirmandoBorrado -[#green]-> [*]
+    note on link
+    <b>Secretario</b> confirma eliminación
+    <b>Sistema</b> elimina actividad y sus roles del catálogo
+    end note
+
+    ConfirmandoBorrado -[#blue]-> [*]
+    note on link
+    <b>Secretario</b> cancela eliminación
+    <b>Sistema</b> conserva actividad en el catálogo
+    end note
+}
+
+state ACTIVIDADES_ABIERTO
+state ACTIVIDAD_ABIERTA_2 as "ACTIVIDAD_ABIERTA"
+
+eliminarActividad -[#green]-> ACTIVIDADES_ABIERTO : [eliminada]
+eliminarActividad -[#red]-> ACTIVIDAD_ABIERTA_2 : [bloqueada / cancelada]
+
+@enduml
