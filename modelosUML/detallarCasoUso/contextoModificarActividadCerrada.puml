@@ -1,0 +1,12 @@
+@startuml contextoModificarActividadCerrada
+
+left to right direction
+skinparam linetype polyline
+
+state ACTIVIDAD_CERRADA
+
+[*] --> ACTIVIDAD_CERRADA
+
+ACTIVIDAD_CERRADA --> ACTIVIDAD_CERRADA : modificarActividadCerrada()
+
+@enduml
