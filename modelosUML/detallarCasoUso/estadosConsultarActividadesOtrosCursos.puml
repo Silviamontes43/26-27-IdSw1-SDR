@@ -1,0 +1,36 @@
+@startuml consultarActividadesOtrosCursos
+
+skinparam linetype polyline
+
+INICIO_ABIERTO -[#green]-> consultarActividadesOtrosCursos
+note on link
+<b>Organizador</b> solicita consultar actividades de otros cursos
+end note
+
+state consultarActividadesOtrosCursos as "consultarActividadesOtrosCursos()" {
+
+    state cHistorico <<choice>>
+
+    [*] -[#green]-> cHistorico
+    note on link
+    <b>Sistema</b> recupera actividades de cursos anteriores del organizador
+    end note
+
+    cHistorico -[#green]-> [*]
+    note on link
+    [existen actividades pasadas]
+    <b>Sistema</b> muestra actividades, participantes y resultados en solo lectura
+    end note
+
+    cHistorico -[#blue]-> [*]
+    note on link
+    [0 actividades en otros cursos]
+    <b>Sistema</b> informa que no existen registros en cursos anteriores
+    end note
+}
+
+state ACTIVIDADES_HISTORICAS_ABIERTO
+
+consultarActividadesOtrosCursos -[#green]-> ACTIVIDADES_HISTORICAS_ABIERTO
+
+@enduml
