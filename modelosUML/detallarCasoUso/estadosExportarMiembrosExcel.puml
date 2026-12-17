@@ -1,0 +1,36 @@
+@startuml exportarMiembrosExcel
+
+skinparam linetype polyline
+
+ACTIVIDAD_ASIGNADA_ABIERTA -[#green]-> exportarMiembrosExcel
+note on link
+<b>Organizador</b> solicita exportar listado de participantes a Excel
+end note
+
+state exportarMiembrosExcel as "exportarMiembrosExcel()" {
+
+    state cInscritos <<choice>>
+
+    [*] -[#green]-> cInscritos
+    note on link
+    <b>Sistema</b> comprueba si existen participantes en la actividad
+    end note
+
+    cInscritos -[#blue]-> [*]
+    note on link
+    [0 participantes inscritos]
+    <b>Sistema</b> informa que no hay datos para exportar
+    end note
+
+    cInscritos -[#green]-> [*]
+    note on link
+    [1 o más participantes inscritos]
+    <b>Sistema</b> genera y entrega fichero .xlsx con datos y evaluaciones
+    end note
+}
+
+state ACTIVIDAD_ASIGNADA_ABIERTA_2 as "ACTIVIDAD_ASIGNADA_ABIERTA"
+
+exportarMiembrosExcel -[#green]-> ACTIVIDAD_ASIGNADA_ABIERTA_2
+
+@enduml
