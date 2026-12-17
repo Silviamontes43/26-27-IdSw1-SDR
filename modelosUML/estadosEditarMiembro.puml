@@ -1,0 +1,49 @@
+@startuml editarMiembro
+
+skinparam linetype polyline
+
+ACTIVIDAD_ASIGNADA_ABIERTA -[#green]-> editarMiembro
+note on link
+<b>Organizador</b> solicita editar datos de un miembro
+end note
+
+state editarMiembro as "editarMiembro()" {
+
+    state " " as EditandoMiembro
+    state cEstado <<choice>>
+
+    [*] -[#green]-> cEstado
+    note on link
+    <b>Sistema</b> verifica estado de la actividad
+    end note
+
+    cEstado -[#red]-> [*]
+    note on link
+    [actividad en estado cerrada]
+    <b>Sistema</b> bloquea modificación del participante
+    end note
+
+    cEstado -[#green]-> EditandoMiembro
+    note on link
+    [actividad en estado abierta]
+    <b>Sistema</b> muestra datos editables de la participación
+    end note
+
+    EditandoMiembro -[#green]-> [*]
+    note on link
+    <b>Organizador</b> modifica datos y confirma
+    <b>Sistema</b> actualiza la participación
+    end note
+
+    EditandoMiembro -[#blue]-> [*]
+    note on link
+    <b>Organizador</b> cancela
+    <b>Sistema</b> mantiene los datos originales
+    end note
+}
+
+state ACTIVIDAD_ASIGNADA_ABIERTA_2 as "ACTIVIDAD_ASIGNADA_ABIERTA"
+
+editarMiembro -[#green]-> ACTIVIDAD_ASIGNADA_ABIERTA_2
+
+@enduml
