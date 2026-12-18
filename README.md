@@ -26,13 +26,19 @@ Vista estructural del dominio que articula las entidades principales del sistema
 
 [![Diagrama de Clases](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClases.svg)](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClases.svg)
 
-**[Código fuente PlantUML (`diagramaClases.puml`)](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaClases.puml)** · **[Exportación SVG](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClases.svg)** · **[Vista visual PNG](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/images/diagramaClasesVisual.png)**
+**[Código fuente PlantUML (`diagramaClases.puml`)](https://github.com/Silviamontes43/26-27-IdSw1-SDR/blob/main/modelosUML/diagramaClases.puml)**
 
 </div>
 
 ---
 
 ## 📊 Estado del Proyecto
+
+**Progreso global (3 / 5 fases completadas)**
+
+```text
+[████████████░░░░░░░░] 60%
+
 
 | Fase / Disciplina | Artefactos incluidos | Estado |
 | :--- | :--- | :---: |
