@@ -12,7 +12,7 @@
 
 <br>
 
-[Modelo del Sistema](#-modelo-del-sistema) · [Estado del Proyecto](#-estado-del-proyecto) · [Índice de Documentación](#-índice-del-proyecto) · [Perfiles](#-perfiles-del-sistema) · [Estructura del Repositorio](#-estructura-del-repositorio)
+[Modelo del Sistema](#modelo-del-sistema) · [Estado del Proyecto](#-estado-del-proyecto) · [Índice de Documentación](#-índice-del-proyecto) · [Perfiles](#-perfiles-del-sistema) · [Estructura del Repositorio](#-estructura-del-repositorio)
 
 </div>
 
@@ -38,7 +38,7 @@ Vista estructural del dominio que articula las entidades principales del sistema
 
 ```text
 [████████████░░░░░░░░] 60%
-
+```
 
 | Fase / Disciplina | Artefactos incluidos | Estado |
 | :--- | :--- | :---: |
@@ -114,3 +114,4 @@ Vista estructural del dominio que articula las entidades principales del sistema
 └── images/
     ├── *.svg / *.png              # Exportaciones gráficas del modelo del dominio
     └── detallarCasosUso/          # Exportaciones SVG de los 31 casos de uso
+```
